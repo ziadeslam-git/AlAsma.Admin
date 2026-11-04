@@ -10,7 +10,7 @@ namespace AlAsma.Admin.Interfaces
             GetAllOperationsPaginatedAsync(int page = 1, int pageSize = 10, string? q = null, string? field = null);
             
         Task<OperationListDto> GetOperationByIdAsync(int id);
-        Task CreateOperationAsync(OperationCreateDto dto);
+        Task CreateOperationAsync(OperationCreateDto dto, int? createdById = null, string? createdByName = null);
         Task UpdateOperationAsync(OperationCreateDto dto);
         Task DeleteOperationAsync(int id);
     }

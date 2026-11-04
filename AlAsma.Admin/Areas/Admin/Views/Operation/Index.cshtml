@@ -82,7 +82,7 @@
                 <thead>
                     <tr>
                         <th>بيان العملية</th><th>الكتاب</th><th>المؤلف</th><th class="col-num">التكلفة</th>
-                        <th class="col-num">الكمية</th><th class="col-num">الإجمالي</th><th>التاريخ</th><th class="col-actions"><span class="sr-only">إجراءات</span></th>
+                        <th class="col-num">الكمية</th><th class="col-num">الإجمالي</th><th>التاريخ · المسجِّل</th><th class="col-actions"><span class="sr-only">إجراءات</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -100,7 +100,12 @@
                             <td class="col-num muted">@Format.Money(op.ExpenseAmount)</td>
                             <td class="col-num">@op.Quantity</td>
                             <td class="col-num strong">@Format.Money(op.TotalAmount)<span class="cur">ج.م</span></td>
-                            <td class="num muted nowrap" style="font-size:14px">@Format.DateTimeStamp(op.OperationDate)</td>
+                            <td class="nowrap">
+                                <div class="cell-stack">
+                                    <span class="num" style="font-size:14px">@Format.DateTimeStamp(op.OperationDate)</span>
+                                    <span class="cell-stack__sub">@Icon.Svg("user", 14)@(string.IsNullOrWhiteSpace(op.CreatedByName) ? "—" : op.CreatedByName)</span>
+                                </div>
+                            </td>
                             <td class="col-actions">
                                 <div class="row-actions">
                                     <button type="button" class="btn btn--icon" data-edit="@EditJson(op)" data-edit-target="operation-edit" title="تعديل" aria-label="تعديل @op.OperationName">@Icon.Svg("pencil", 20)</button>
@@ -120,20 +125,21 @@
             @foreach (var op in Model)
             {
                 <article class="mcard">
-                    <div class="mcard__top">
-                        <div class="cell-stack">
-                            <div class="mcard__title">@op.OperationName</div>
-                            <span class="cell-stack__sub">@op.AuthorName</span>
-                        </div>
+                    <header class="mcard__head">
+                        <h3 class="mcard__title">@op.OperationName</h3>
                         <div class="mcard__total">@Format.Money(op.TotalAmount)<span class="cur">ج.م</span></div>
-                    </div>
-                    <dl class="mcard__meta">
-                        <div><dt>الكتاب</dt><dd>@op.BookTitle</dd></div>
-                        <div><dt>التكلفة</dt><dd>@Format.Money(op.ExpenseAmount)</dd></div>
-                        <div><dt>الكمية</dt><dd>@op.Quantity</dd></div>
-                    </dl>
-                    <div class="mcard__foot">
-                        <span class="mcard__date num">@Format.DateTimeStamp(op.OperationDate)</span>
+                    </header>
+                    <div class="mcard__sub">@Icon.Svg("feather", 16)<span>@op.AuthorName</span>@if (op.AuthorId.HasValue){<span class="code-chip">@op.AuthorCode</span>}</div>
+                    <ul class="pills">
+                        <li class="pill"><span class="pill__k">الكتاب</span><b>@op.BookTitle</b></li>
+                        <li class="pill"><span class="pill__k">التكلفة</span><b class="num">@Format.Money(op.ExpenseAmount)</b></li>
+                        <li class="pill"><span class="pill__k">الكمية</span><b class="num">@op.Quantity</b></li>
+                    </ul>
+                    <footer class="mcard__foot">
+                        <div class="mcard__who">
+                            <span class="num">@Format.DateTimeStamp(op.OperationDate)</span>
+                            <span class="mcard__by">@Icon.Svg("user", 14)سجّلها: @(string.IsNullOrWhiteSpace(op.CreatedByName) ? "—" : op.CreatedByName)</span>
+                        </div>
                         <div class="row-actions">
                             <button type="button" class="btn btn--icon" data-edit="@EditJson(op)" data-edit-target="operation-edit" aria-label="تعديل">@Icon.Svg("pencil", 20)</button>
                             @if (isSuperAdmin)
@@ -141,7 +147,7 @@
                                 <a class="btn btn--icon btn--icon-danger" asp-action="Delete" asp-route-id="@op.Id" data-delete="@DeleteJson(op)" data-delete-target="delete-operation" aria-label="حذف">@Icon.Svg("trash", 20)</a>
                             }
                         </div>
-                    </div>
+                    </footer>
                 </article>
             }
         </div>

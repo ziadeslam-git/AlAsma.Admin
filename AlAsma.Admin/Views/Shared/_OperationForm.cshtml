@@ -21,7 +21,7 @@
         </div>
         <div class="field">
             <label class="field__label" for="@formId-author">المؤلف (اختياري)</label>
-            <select class="select" id="@formId-author" name="AuthorId">
+            <select class="select" id="@formId-author" name="AuthorId" data-combobox data-placeholder="نفقة عامة / بدون مؤلف" data-search-placeholder="ابحث بالاسم أو الكود...">
                 <option value="">نفقة عامة / بدون مؤلف</option>
                 @foreach (var author in authors)
                 {
