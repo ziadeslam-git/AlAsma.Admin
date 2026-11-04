@@ -22,6 +22,12 @@ namespace AlAsma.Admin.Models
 
         public DateTime OperationDate { get; set; }
 
+        // Who registered the operation (snapshot of the staff member's name; no FK because staff are soft-deleted)
+        public int? CreatedById { get; set; }
+
+        [MaxLength(100)]
+        public string? CreatedByName { get; set; }
+
         public virtual Author? Author { get; set; }
     }
 }

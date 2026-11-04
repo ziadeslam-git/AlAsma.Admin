@@ -13,7 +13,7 @@ namespace AlAsma.Admin.Interfaces
 
         Task<IEnumerable<SaleListDto>> GetSalesByAuthorAsync(int authorId);
         Task<SaleListDto?> GetSaleByIdAsync(int id);
-        Task<bool> CreateSaleAsync(SaleCreateDto dto);
+        Task<bool> CreateSaleAsync(SaleCreateDto dto, int? createdById = null, string? createdByName = null);
         Task<bool> UpdateSaleAsync(SaleCreateDto dto);
         Task<bool> DeleteSaleAsync(int id);
         Task<decimal> GetTotalSalesByAuthorAsync(int authorId);

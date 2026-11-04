@@ -44,7 +44,8 @@ namespace AlAsma.Admin.Services
                        TotalAmount = s.TotalAmount,
                        Quantity = s.Quantity,
                        StoreLocation = s.StoreLocation,
-                       SaleDate = s.SaleDate
+                       SaleDate = s.SaleDate,
+                       CreatedByName = s.CreatedByName
                    };
         }
 

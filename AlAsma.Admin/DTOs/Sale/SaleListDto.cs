@@ -15,5 +15,6 @@ namespace AlAsma.Admin.DTOs.Sale
         public int Quantity { get; set; }
         public string StoreLocation { get; set; } = string.Empty;
         public DateTime SaleDate { get; set; }
+        public string? CreatedByName { get; set; }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 using AlAsma.Admin.DTOs.Operation;
 using AlAsma.Admin.Interfaces;
+using AlAsma.Admin.UI;
 
 namespace AlAsma.Admin.Areas.Admin.Controllers
 {
@@ -50,7 +52,7 @@ namespace AlAsma.Admin.Areas.Admin.Controllers
             ViewBag.TotalSales = totalGrossSales;
             // NetProfit = Gross Sales - TotalExpenses
             ViewBag.NetProfit = netProfit;
-            ViewBag.Authors = new SelectList(await _authorService.GetAllAuthorsAsync(), "Id", "Name");
+            ViewBag.Authors = AuthorOptions.From(await _authorService.GetAllAuthorsAsync());
             ViewBag.PageModel = operations;
         }
 
@@ -104,7 +106,10 @@ namespace AlAsma.Admin.Areas.Admin.Controllers
 
             try
             {
-                await _operationService.CreateOperationAsync(model);
+                await _operationService.CreateOperationAsync(
+                    model,
+                    int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var currentUserId) ? currentUserId : (int?)null,
+                    User.Identity?.Name);
                 TempData["Success"] = "تمت إضافة العملية بنجاح";
             }
             catch (Exception ex)

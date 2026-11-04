@@ -165,7 +165,10 @@
     var form = qs('form', target);
     Object.keys(data).forEach(function (k) {
       var field = qs('[name="' + k + '"]', form);
-      if (field) { field.value = data[k] === null || data[k] === undefined ? '' : data[k]; }
+      if (field) {
+        field.value = data[k] === null || data[k] === undefined ? '' : data[k];
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+      }
     });
     updateTotals(form);
     closeAll();
@@ -245,6 +248,178 @@
     var timer = setInterval(tick, 1000);
     tick();
   });
+
+
+  /* ---------- Searchable select (combobox): type part of a name/code and the list filters ---------- */
+  function normalizeArabic(text) {
+    return String(text || '')
+      .toLowerCase()
+      .replace(/[ً-ٰٟـ]/g, '')   // tashkeel + tatweel
+      .replace(/[أإآٱ]/g, 'ا') // أ إ آ ٱ -> ا
+      .replace(/ة/g, 'ه')                    // ة -> ه
+      .replace(/ى/g, 'ي')                    // ى -> ي
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function initCombobox(select) {
+    if (select.getAttribute('data-combo-ready')) { return; }
+    select.setAttribute('data-combo-ready', '1');
+
+    var placeholder = select.getAttribute('data-placeholder') || '';
+    var searchPlaceholder = select.getAttribute('data-search-placeholder') || '';
+
+    var wrap = doc.createElement('div');
+    wrap.className = 'combo';
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.classList.add('combo__native');
+    select.tabIndex = -1;
+
+    var trigger = doc.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'select combo__trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    var label = doc.createElement('span');
+    label.className = 'combo__value';
+    trigger.appendChild(label);
+    wrap.appendChild(trigger);
+
+    var backdrop = doc.createElement('div');
+    backdrop.className = 'combo__backdrop';
+    backdrop.hidden = true;
+    wrap.appendChild(backdrop);
+
+    var panel = doc.createElement('div');
+    panel.className = 'combo__panel';
+    panel.hidden = true;
+    var search = doc.createElement('input');
+    search.type = 'text';
+    search.className = 'input combo__search';
+    search.placeholder = searchPlaceholder;
+    search.setAttribute('autocomplete', 'off');
+    search.setAttribute('aria-label', searchPlaceholder || 'بحث');
+    var list = doc.createElement('ul');
+    list.className = 'combo__list';
+    list.setAttribute('role', 'listbox');
+    var empty = doc.createElement('div');
+    empty.className = 'combo__empty';
+    empty.textContent = 'لا توجد نتائج مطابقة';
+    empty.hidden = true;
+    panel.appendChild(search);
+    panel.appendChild(list);
+    panel.appendChild(empty);
+    wrap.appendChild(panel);
+
+    var items = [];
+    var activeIndex = -1;
+
+    function buildItems() {
+      items = [];
+      list.innerHTML = '';
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (opt.value === '' && select.required) { return; }   // the "choose…" placeholder is not a choice
+        var li = doc.createElement('li');
+        li.className = 'combo__option';
+        li.setAttribute('role', 'option');
+        li.setAttribute('data-value', opt.value);
+        li.textContent = opt.text;
+        list.appendChild(li);
+        items.push({ value: opt.value, text: opt.text, key: normalizeArabic(opt.text), el: li });
+      });
+    }
+
+    function visibleItems() { return items.filter(function (i) { return !i.el.hidden; }); }
+
+    function setActive(index) {
+      var visible = visibleItems();
+      visible.forEach(function (i) { i.el.classList.remove('is-active'); });
+      if (!visible.length) { activeIndex = -1; return; }
+      activeIndex = Math.max(0, Math.min(index, visible.length - 1));
+      var el = visible[activeIndex].el;
+      el.classList.add('is-active');
+      if (el.scrollIntoView) { el.scrollIntoView({ block: 'nearest' }); }
+    }
+
+    function filter() {
+      var tokens = normalizeArabic(search.value).split(' ').filter(Boolean);
+      var shown = 0;
+      items.forEach(function (i) {
+        var ok = tokens.every(function (t) { return i.key.indexOf(t) !== -1; });
+        i.el.hidden = !ok;
+        if (ok) { shown++; }
+      });
+      empty.hidden = shown !== 0;
+      setActive(0);
+    }
+
+    function refresh() {
+      var selected = select.options[select.selectedIndex];
+      var hasValue = selected && selected.value !== '';
+      label.textContent = hasValue ? selected.text : (selected && selected.value === '' && selected.text ? selected.text : placeholder);
+      label.classList.toggle('is-placeholder', !hasValue);
+      items.forEach(function (i) { i.el.classList.toggle('is-selected', hasValue && i.value === select.value); i.el.setAttribute('aria-selected', hasValue && i.value === select.value ? 'true' : 'false'); });
+    }
+
+    function open() {
+      buildItems();
+      refresh();
+      search.value = '';
+      filter();
+      wrap.classList.add('is-open');
+      panel.hidden = false;
+      backdrop.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      var selectedIdx = visibleItems().findIndex(function (i) { return i.value === select.value; });
+      setActive(selectedIdx >= 0 ? selectedIdx : 0);
+      setTimeout(function () { search.focus(); }, 30);
+    }
+
+    function close(returnFocus) {
+      wrap.classList.remove('is-open');
+      panel.hidden = true;
+      backdrop.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) { trigger.focus(); }
+    }
+
+    function choose(item) {
+      select.value = item.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      close(true);
+    }
+
+    trigger.addEventListener('click', function () { if (wrap.classList.contains('is-open')) { close(false); } else { open(); } });
+    backdrop.addEventListener('click', function () { close(false); });
+    search.addEventListener('input', filter);
+    list.addEventListener('click', function (e) {
+      var li = e.target.closest('.combo__option');
+      if (!li) { return; }
+      var item = items.filter(function (i) { return i.el === li; })[0];
+      if (item) { choose(item); }
+    });
+    search.addEventListener('keydown', function (e) {
+      var visible = visibleItems();
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIndex + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIndex - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (visible[activeIndex]) { choose(visible[activeIndex]); } }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'Tab') { close(false); }
+    });
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!wrap.classList.contains('is-open')) { open(); } }
+    });
+    doc.addEventListener('click', function (e) { if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) { close(false); } });
+
+    select.addEventListener('change', refresh);
+    var form = select.closest('form');
+    if (form) { form.addEventListener('reset', function () { setTimeout(refresh, 0); }); }
+
+    buildItems();
+    refresh();
+  }
+  qsa('select[data-combobox]').forEach(initCombobox);
 
   /* ---------- Open a drawer/modal automatically (e.g. after a failed submit) ---------- */
   qsa('[data-autoopen]').forEach(function (el) { openOverlay(el); });

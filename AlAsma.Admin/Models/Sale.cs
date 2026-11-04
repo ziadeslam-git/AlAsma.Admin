@@ -31,5 +31,11 @@ namespace AlAsma.Admin.Models
         public string StoreLocation { get; set; } = null!;
 
         public DateTime SaleDate { get; set; }
+
+        // Who registered the sale (snapshot of the staff member's name; no FK because staff are soft-deleted)
+        public int? CreatedById { get; set; }
+
+        [MaxLength(100)]
+        public string? CreatedByName { get; set; }
     }
 }

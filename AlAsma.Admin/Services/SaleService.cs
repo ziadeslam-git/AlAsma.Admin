@@ -52,7 +52,8 @@ namespace AlAsma.Admin.Services
                        TotalAmount = s.TotalAmount,
                        Quantity = s.Quantity,
                        StoreLocation = s.StoreLocation,
-                       SaleDate = s.SaleDate
+                       SaleDate = s.SaleDate,
+                       CreatedByName = s.CreatedByName
                    };
         }
 
@@ -138,11 +139,12 @@ namespace AlAsma.Admin.Services
                 TotalAmount = sale.TotalAmount,
                 Quantity = sale.Quantity,
                 StoreLocation = sale.StoreLocation,
-                SaleDate = sale.SaleDate
+                SaleDate = sale.SaleDate,
+                CreatedByName = sale.CreatedByName
             };
         }
 
-        public async Task<bool> CreateSaleAsync(SaleCreateDto dto)
+        public async Task<bool> CreateSaleAsync(SaleCreateDto dto, int? createdById = null, string? createdByName = null)
         {
             var author = await _unitOfWork.Authors.GetByIdAsync(dto.AuthorId);
             if (author == null || author.IsDeleted)
@@ -161,7 +163,9 @@ namespace AlAsma.Admin.Services
                 Quantity = dto.Quantity,
                 StoreLocation = dto.StoreLocation,
                 SaleDate = dto.SaleDate,
-                TotalAmount = total
+                TotalAmount = total,
+                CreatedById = createdById,
+                CreatedByName = string.IsNullOrWhiteSpace(createdByName) ? null : createdByName.Trim()
             };
 
             await _unitOfWork.Sales.AddAsync(sale);

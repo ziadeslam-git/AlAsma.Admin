@@ -43,6 +43,7 @@ namespace AlAsma.Admin.Services
                     operation.Quantity,
                     operation.TotalAmount,
                     operation.OperationDate,
+                    operation.CreatedByName,
                     AuthorName = author != null ? author.Name : null,
                     AuthorCode = author != null ? author.Code : null
                 };
@@ -85,7 +86,8 @@ namespace AlAsma.Admin.Services
                     ExpenseAmount = o.ExpenseAmount,
                     Quantity = o.Quantity,
                     TotalAmount = o.TotalAmount,
-                    OperationDate = o.OperationDate
+                    OperationDate = o.OperationDate,
+                    CreatedByName = o.CreatedByName
                 })
                 .ToListAsync();
 
@@ -110,7 +112,8 @@ namespace AlAsma.Admin.Services
                     ExpenseAmount = op.ExpenseAmount,
                     Quantity = op.Quantity,
                     TotalAmount = op.TotalAmount,
-                    OperationDate = op.OperationDate
+                    OperationDate = op.OperationDate,
+                    CreatedByName = op.CreatedByName
                 })
                 .FirstOrDefaultAsync();
 
@@ -119,7 +122,7 @@ namespace AlAsma.Admin.Services
             return operation;
         }
 
-        public async Task CreateOperationAsync(OperationCreateDto dto)
+        public async Task CreateOperationAsync(OperationCreateDto dto, int? createdById = null, string? createdByName = null)
         {
             if (dto.AuthorId.HasValue)
             {
@@ -138,7 +141,9 @@ namespace AlAsma.Admin.Services
                 ExpenseAmount = dto.ExpenseAmount,
                 Quantity = dto.Quantity,
                 TotalAmount = CalculateTotal(dto.ExpenseAmount, dto.Quantity),
-                OperationDate = DateTime.UtcNow
+                OperationDate = DateTime.UtcNow,
+                CreatedById = createdById,
+                CreatedByName = string.IsNullOrWhiteSpace(createdByName) ? null : createdByName.Trim()
             };
 
             await _uow.Operations.AddAsync(op);

@@ -14,5 +14,6 @@ namespace AlAsma.Admin.DTOs.Operation
         public int Quantity { get; set; }
         public decimal TotalAmount { get; set; }
         public DateTime OperationDate { get; set; }
+        public string? CreatedByName { get; set; }
     }
 }

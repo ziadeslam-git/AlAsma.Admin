@@ -105,3 +105,13 @@ IF NOT EXISTS (SELECT 1 FROM dbo.__EFMigrationsHistory WHERE MigrationId = N'202
 IF NOT EXISTS (SELECT 1 FROM dbo.__EFMigrationsHistory WHERE MigrationId = N'20260404032208_AddOperationsTable')
     INSERT INTO dbo.__EFMigrationsHistory (MigrationId, ProductVersion) VALUES (N'20260404032208_AddOperationsTable', N'10.0.3');
 GO
+
+-- 20261104221111_AddCreatedByToSalesAndOperations: who registered each sale / operation
+IF COL_LENGTH(N'dbo.Sales', N'CreatedById') IS NULL ALTER TABLE dbo.Sales ADD CreatedById int NULL;
+IF COL_LENGTH(N'dbo.Sales', N'CreatedByName') IS NULL ALTER TABLE dbo.Sales ADD CreatedByName nvarchar(100) NULL;
+IF COL_LENGTH(N'dbo.Operations', N'CreatedById') IS NULL ALTER TABLE dbo.Operations ADD CreatedById int NULL;
+IF COL_LENGTH(N'dbo.Operations', N'CreatedByName') IS NULL ALTER TABLE dbo.Operations ADD CreatedByName nvarchar(100) NULL;
+GO
+IF NOT EXISTS (SELECT 1 FROM dbo.__EFMigrationsHistory WHERE MigrationId = N'20261104221111_AddCreatedByToSalesAndOperations')
+    INSERT INTO dbo.__EFMigrationsHistory (MigrationId, ProductVersion) VALUES (N'20261104221111_AddCreatedByToSalesAndOperations', N'10.0.3');
+GO

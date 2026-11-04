@@ -67,9 +67,10 @@ namespace AlAsma.Admin.Areas.SuperAdmin.Controllers
                 Code = dto.Code.ToUpper(),
                 Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 Role = "Admin", // ALWAYS hardcoded — never from form
-                ContractStart = dto.ContractStart,
-                ContractEnd = dto.ContractEnd,
-                BasicFees = dto.BasicFees,
+                // Admins have no contract and no fees: ignore anything posted for them
+                ContractStart = null,
+                ContractEnd = null,
+                BasicFees = 0m,
                 IsDeleted = false
             };
 
@@ -123,10 +124,8 @@ namespace AlAsma.Admin.Areas.SuperAdmin.Controllers
             var author = await _unitOfWork.Authors.GetByIdAsync(dto.Id);
             if (author == null || author.Role != "Admin") return NotFound();
 
+            // Only the name (and optionally the password) can change; contract/fees do not apply to admins
             author.Name = dto.Name;
-            author.ContractStart = dto.ContractStart;
-            author.ContractEnd = dto.ContractEnd;
-            author.BasicFees = dto.BasicFees;
 
             if (!string.IsNullOrWhiteSpace(dto.Password))
                 author.Password = BCrypt.Net.BCrypt.HashPassword(dto.Password);

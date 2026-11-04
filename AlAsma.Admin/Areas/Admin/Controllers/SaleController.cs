@@ -10,6 +10,7 @@ using AlAsma.Admin.DTOs.Author;
 using AlAsma.Admin.DTOs.Dashboard;
 using AlAsma.Admin.DTOs.Sale;
 using AlAsma.Admin.Interfaces;
+using AlAsma.Admin.UI;
 
 namespace AlAsma.Admin.Areas.Admin.Controllers
 {
@@ -48,7 +49,7 @@ namespace AlAsma.Admin.Areas.Admin.Controllers
             var (sales, totalCount, totalRevenue, totalExpenses, totalQuantity) =
                 await _saleService.GetAllSalesPaginatedAsync(page, pageSize, q, field);
 
-            ViewBag.Authors = new SelectList(await _authorService.GetAllAuthorsAsync(), "Id", "Name");
+            ViewBag.Authors = AuthorOptions.From(await _authorService.GetAllAuthorsAsync());
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = (int)Math.Ceiling((double)totalCount / pageSize);
             ViewBag.TotalCount = totalCount;
@@ -108,7 +109,7 @@ namespace AlAsma.Admin.Areas.Admin.Controllers
         public async Task<IActionResult> Create()
         {
             var authors = await _authorService.GetAllAuthorsAsync();
-            ViewBag.Authors = new SelectList(authors, "Id", "Name");
+            ViewBag.Authors = AuthorOptions.From(authors);
             return View(new SaleCreateDto { SaleDate = DateTime.UtcNow });
         }
 
@@ -123,7 +124,7 @@ namespace AlAsma.Admin.Areas.Admin.Controllers
                 var (sales, totalCount, totalRevenue, totalExpenses, totalQuantity) =
                     await _saleService.GetAllSalesPaginatedAsync(1, pageSize);
 
-                ViewBag.Authors = new SelectList(await _authorService.GetAllAuthorsAsync(), "Id", "Name");
+                ViewBag.Authors = AuthorOptions.From(await _authorService.GetAllAuthorsAsync());
                 ViewBag.CurrentPage = 1;
                 ViewBag.TotalPages = (int)Math.Ceiling((double)totalCount / pageSize);
                 ViewBag.TotalCount = totalCount;
@@ -137,7 +138,10 @@ namespace AlAsma.Admin.Areas.Admin.Controllers
                 return View("Index", sales);
             }
 
-            var success = await _saleService.CreateSaleAsync(dto);
+            var success = await _saleService.CreateSaleAsync(
+                dto,
+                int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var currentUserId) ? currentUserId : (int?)null,
+                User.Identity?.Name);
             if (!success)
             {
                 TempData["Error"] = "حدث خطأ — تحقق من بيانات المؤلف";
