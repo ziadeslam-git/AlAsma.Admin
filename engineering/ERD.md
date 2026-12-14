@@ -1,0 +1,159 @@
+# ERD
+
+The database as the code defines it: `AlAsma.Admin/Models/`, `Data/AppDbContext.cs`, the three migrations in
+`Data/Migrations/` and the equivalent script `Data/schema.sql`. SQL Server; three tables plus
+`__EFMigrationsHistory`. Business meaning: [BRD](BRD.md); design: [TRD](TRD.md).
+
+## Conventions
+
+- Every table inherits `BaseEntity`: `Id` int identity PK, `CreatedAt` and `UpdatedAt` `datetime2`, set in UTC by
+  `AppDbContext.SaveChangesAsync`.
+- Money `decimal(18,2)`; dates `datetime2` stored in UTC.
+- Foreign keys `ON DELETE NO ACTION` (`DeleteBehavior.Restrict`).
+- Computed values that are never stored: `Author.ContractStatus`, `Author.DaysRemaining` (`[NotMapped]`).
+- Global query filter on `Authors`: `IsDeleted = 0`.
+
+## Diagram
+
+```mermaid
+erDiagram
+    Authors ||--o{ Sales : "AuthorId (nullable)"
+    Authors ||--o{ Operations : "AuthorId (nullable)"
+    Authors {
+        int Id PK
+        nvarchar100 Name
+        nvarchar100 Code UK
+        nvarcharmax Password "BCrypt hash"
+        nvarcharmax Role "SuperAdmin | Admin | Author"
+        datetime2 ContractStart "null"
+        datetime2 ContractEnd "null"
+        decimal BasicFees "default 0"
+        bit IsDeleted "default 0"
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+    }
+    Sales {
+        int Id PK
+        nvarchar200 BookTitle
+        int AuthorId FK "null"
+        decimal SalePrice
+        decimal BasicExpenses
+        decimal TotalAmount
+        int Quantity
+        nvarcharmax StoreLocation
+        datetime2 SaleDate "default GETUTCDATE()"
+        int CreatedById "null, no FK"
+        nvarchar100 CreatedByName "null"
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+    }
+    Operations {
+        int Id PK
+        nvarchar255 BookTitle "null"
+        int AuthorId FK "null"
+        nvarchar255 OperationName
+        decimal ExpenseAmount
+        int Quantity
+        decimal TotalAmount
+        datetime2 OperationDate "default GETUTCDATE()"
+        int CreatedById "null, no FK"
+        nvarchar100 CreatedByName "null"
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+    }
+```
+
+## Authors
+
+Every account: SuperAdmin, Admins and authors (`Models/Author.cs`).
+
+| Column | Type | Null | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `Id` | int identity | no | | PK |
+| `Name` | nvarchar(100) | no | | |
+| `Code` | nvarchar(100) | no | | Login code; unique index `IX_Authors_Code`; DTO limits input to 50 |
+| `Password` | nvarchar(max) | no | | BCrypt hash, never plain text |
+| `Role` | nvarchar(max) | no | | `SuperAdmin`, `Admin` or `Author` (model default `Author`) |
+| `ContractStart` | datetime2 | yes | | Authors only |
+| `ContractEnd` | datetime2 | yes | | Drives contract status |
+| `BasicFees` | decimal(18,2) | no | 0 (`DF_Authors_BasicFees`) | Subtracted once from author net profit |
+| `IsDeleted` | bit | no | 0 (`DF_Authors_IsDeleted`) | Soft delete |
+| `CreatedAt`, `UpdatedAt` | datetime2 | no | | |
+
+## Sales
+
+One sale of one book title (`Models/Sale.cs`).
+
+| Column | Type | Null | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `Id` | int identity | no | | PK |
+| `BookTitle` | nvarchar(200) | no | | Free text |
+| `AuthorId` | int | yes | | FK → `Authors.Id`, index `IX_Sales_AuthorId`; the form requires it |
+| `SalePrice` | decimal(18,2) | no | | Per copy, > 0 |
+| `BasicExpenses` | decimal(18,2) | no | | Per copy, ≥ 0 |
+| `TotalAmount` | decimal(18,2) | no | | `max(0, (SalePrice − BasicExpenses) × Quantity)`, written by `SaleService` |
+| `Quantity` | int | no | | ≥ 1 |
+| `StoreLocation` | nvarchar(max) | no | | Free text; DTO limits input to 200 |
+| `SaleDate` | datetime2 | no | `GETUTCDATE()` (`DF_Sales_SaleDate`) | Not changed on edit |
+| `CreatedById` | int | yes | | Who registered it; no FK |
+| `CreatedByName` | nvarchar(100) | yes | | Name snapshot |
+| `CreatedAt`, `UpdatedAt` | datetime2 | no | | |
+
+## Operations
+
+One expense, linked to an author and a book or general (`Models/Operation.cs`).
+
+| Column | Type | Null | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `Id` | int identity | no | | PK |
+| `BookTitle` | nvarchar(255) | yes | | Empty → «نفقة عامة» in lists |
+| `AuthorId` | int | yes | | FK → `Authors.Id`, index `IX_Operations_AuthorId` |
+| `OperationName` | nvarchar(255) | no | | |
+| `ExpenseAmount` | decimal(18,2) | no | | Per unit, ≥ 0 |
+| `Quantity` | int | no | | ≥ 1 |
+| `TotalAmount` | decimal(18,2) | no | | `ExpenseAmount × Quantity`, written by `OperationService` |
+| `OperationDate` | datetime2 | no | `GETUTCDATE()` (`DF_Operations_OperationDate`) | Set to now on create |
+| `CreatedById` | int | yes | | No FK |
+| `CreatedByName` | nvarchar(100) | yes | | Name snapshot |
+| `CreatedAt`, `UpdatedAt` | datetime2 | no | | |
+
+## Relations and indexes
+
+| Name | On | Kind |
+| --- | --- | --- |
+| `PK_Authors`, `PK_Sales`, `PK_Operations` | `Id` | Primary key |
+| `IX_Authors_Code` | `Authors.Code` | Unique (covers soft-deleted rows too) |
+| `FK_Sales_Authors_AuthorId` + `IX_Sales_AuthorId` | `Sales.AuthorId` → `Authors.Id` | Many sales per author, `NO ACTION` |
+| `FK_Operations_Authors_AuthorId` + `IX_Operations_AuthorId` | `Operations.AuthorId` → `Authors.Id` | Many operations per author, `NO ACTION` |
+
+No other indexes: searches on book, store and name run as `LIKE` scans.
+
+## Seed data
+
+- `Data/Seeder/SuperAdminSeeder.cs` runs at startup after migrations and creates one seeded SuperAdmin (credentials
+  kept outside the repo) from the `SuperAdmin` settings section, with a BCrypt hash and `Role = SuperAdmin`.
+- It does nothing when a SuperAdmin already exists; when the settings are empty or still hold placeholder values it
+  logs a warning and seeds nothing.
+- No other seed data: Admins and authors are created in the app.
+
+## Migrations
+
+| Migration | Date | Change |
+| --- | --- | --- |
+| `20260322222609_InitialCreate` | 2026-03-22 | `Authors`, `Sales`, `IX_Authors_Code`, `IX_Sales_AuthorId`, FK |
+| `20260404032208_AddOperationsTable` | 2026-04-04 | `Operations`, `IX_Operations_AuthorId`, FK |
+| `20261104221111_AddCreatedByToSalesAndOperations` | 2026-11-04 | `CreatedById`, `CreatedByName` on `Sales` and `Operations` |
+
+- The app applies pending migrations at startup (`Program.cs:106`). Applying one to the production database is the
+  owner's step.
+- `Data/schema.sql` is an idempotent T-SQL script of the same schema with named defaults and the three
+  `__EFMigrationsHistory` rows; a schema change updates it in the same change.
+- Namespaces: the first two migrations and the snapshot use `AlAsma.Admin.Migrations`, the third
+  `AlAsma.Admin.Data.Migrations`.
+
+## Differences from the Notion ERD page
+
+- Notion: `Sale.AuthorId` required; code: nullable since the first migration.
+- Notion: `TotalAmount = SalePrice × Quantity − BasicExpenses`; code: per-copy expenses with a floor of 0.
+- Notion has no `Operations` table and no `CreatedById`/`CreatedByName`.
+- Notion: `SaleDate` default set in C#; code: database default `GETUTCDATE()`.
