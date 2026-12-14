@@ -63,7 +63,8 @@ only link between the two systems), and `Author.Email` only if Q1 allows it.
 ## Open Questions
 
 - Q1: May the admin keep the author's store email (personal data copied between two systems; Feed 2 sends `email`
-  only if allowed)? Options: yes · no. Recommended: no, link by `StoreAuthorId` only. -> Answer: unanswered (Ziad)
+  only if allowed)? Options: yes · no. Recommended: no, link by `StoreAuthorId` only. -> Answer: yes, the admin keeps
+  the store email (Ziad, 2026-12-14: «اكيد طبعا»); so Q3 covers `Authors.Email` too
 - Q2: When a linked admin author is soft-deleted, does its `StoreAuthorId` stay (that store author then cannot be linked
   to another admin author) or is it cleared on delete? (follows
   [V2-A07 Q1](../phase-05-store-sync/V2-A07-store-authors-link-page.md)) -> Answer: unanswered (Ziad)

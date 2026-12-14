@@ -59,7 +59,8 @@ read-only in the admin: no Edit, no Delete, skipped by `BulkEditExpenses`; corre
 
 - Q1: May staff edit or delete a store sale in the admin? Options: read-only (no Edit, no Delete, skipped by bulk
   edit) · editable like a manual sale. Recommended: read-only; corrections happen in the store (a hard-deleted store
-  row would come back on the next sync). -> Answer: unanswered (Ziad)
+  row would come back on the next sync). -> Answer: read-only, as recommended (Ziad, 2026-12-14: «مبيعات المتجر تسجل زي
+  ما انت مقترح»)
 
 ## Bugs
 
