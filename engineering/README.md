@@ -15,7 +15,7 @@ dotnet run --project AlAsma.Admin/AlAsma.Admin.csproj   # local database only: m
 
 For a new Claude Code session:
 
-1. This file, then [`../CLAUDE.md`](../CLAUDE.md) and the rules in [`../.claude/rules/`](../.claude/rules/)
+1. This file, then [`../CLAUDE.md`](../CLAUDE.md) and the rules in [`claude-skills/rules/`](claude-skills/rules/)
    (repo safety first).
 2. [tasks/README.md](tasks/README.md): status flow, readiness gate, the plan → groom → implement loop, the index.
 3. The task file you work on (and its folder README).
@@ -134,24 +134,27 @@ For a new Claude Code session:
 | [v1/phase-06-polish-superadmin](tasks/v1/phase-06-polish-superadmin/README.md) | Phase 6 — Polish, error handling, SuperAdmin Admin management |
 | [v1/post-launch](tasks/v1/post-launch/README.md) | Work after Phase 6, from git history and the Code Review / Prompts pages |
 
-## `.claude/`
+## `claude-skills/`
+
+The project's Claude Code rules, skills and templates live in [`claude-skills/`](claude-skills/README.md). Claude Code
+finds skills only under `.claude/skills/`, so each skill there is a stub that points to its full text here.
 
 Rules (binding for every session):
 
-- [`no-assumptions.md`](../.claude/rules/no-assumptions.md) — never guess; ask with options; code beats docs.
-- [`task-workflow.md`](../.claude/rules/task-workflow.md) — status flow, readiness gate, IDs, one task at a time.
-- [`docs-stay-current.md`](../.claude/rules/docs-stay-current.md) — which doc changes with which kind of work.
-- [`bugs-trace-to-tasks.md`](../.claude/rules/bugs-trace-to-tasks.md) — every bug is a line in its task's `## Bugs`.
-- [`repo-safety.md`](../.claude/rules/repo-safety.md) — no push to `master`, no merge, no production migration or
+- [`no-assumptions.md`](claude-skills/rules/no-assumptions.md) — never guess; ask with options; code beats docs.
+- [`task-workflow.md`](claude-skills/rules/task-workflow.md) — status flow, readiness gate, IDs, one task at a time.
+- [`docs-stay-current.md`](claude-skills/rules/docs-stay-current.md) — which doc changes with which kind of work.
+- [`bugs-trace-to-tasks.md`](claude-skills/rules/bugs-trace-to-tasks.md) — every bug is a line in its task's `## Bugs`.
+- [`repo-safety.md`](claude-skills/rules/repo-safety.md) — no push to `master`, no merge, no production migration or
   deploy, no secrets.
 
 Skills:
 
-- [`/plan-task`](../.claude/skills/plan-task/SKILL.md) + [task template](../.claude/skills/plan-task/templates/task.template.md)
-- [`/groom-task`](../.claude/skills/groom-task/SKILL.md) + [groom report template](../.claude/skills/groom-task/templates/groom-report.template.md)
-- [`/implement-task`](../.claude/skills/implement-task/SKILL.md) + [implemented task template](../.claude/skills/implement-task/templates/implemented-task.template.md)
-- [`/debug-task`](../.claude/skills/debug-task/SKILL.md) + [bug entry template](../.claude/skills/debug-task/templates/bug-entry.template.md)
-- [`/create-skill`](../.claude/skills/create-skill/SKILL.md) + [skill template](../.claude/skills/create-skill/templates/SKILL.template.md)
+- [`/plan-task`](claude-skills/skills/plan-task/SKILL.md) + [task template](claude-skills/skills/plan-task/templates/task.template.md)
+- [`/groom-task`](claude-skills/skills/groom-task/SKILL.md) + [groom report template](claude-skills/skills/groom-task/templates/groom-report.template.md)
+- [`/implement-task`](claude-skills/skills/implement-task/SKILL.md) + [implemented task template](claude-skills/skills/implement-task/templates/implemented-task.template.md)
+- [`/debug-task`](claude-skills/skills/debug-task/SKILL.md) + [bug entry template](claude-skills/skills/debug-task/templates/bug-entry.template.md)
+- [`/create-skill`](claude-skills/skills/create-skill/SKILL.md) + [skill template](claude-skills/skills/create-skill/templates/SKILL.template.md)
 
 Owner's documents, read as sources and never edited by a task unless it says so: root `README.md`,
 `SYSTEM_FEATURES_AND_SCALABILITY.md`, `docs/design/`.

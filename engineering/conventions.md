@@ -31,7 +31,7 @@ Gates: [testing](testing.md); look: [design-system](design-system/README.md).
 - Every POST has `[ValidateAntiForgeryToken]`; destructive actions are POST after a confirmation page or modal.
 - Passwords are hashed with BCrypt; never logged, shown or stored in plain text.
 - An action that takes an `authorId` from an author checks it against the signed-in user's id.
-- No secret in code, `appsettings.json`, docs or logs ([repo safety](../.claude/rules/repo-safety.md)).
+- No secret in code, `appsettings.json`, docs or logs ([repo safety](claude-skills/rules/repo-safety.md)).
 
 ## Messages and text
 
@@ -52,11 +52,11 @@ Gates: [testing](testing.md); look: [design-system](design-system/README.md).
 
 ## Process
 
-- One task at a time through the skills: [`/plan-task`](../.claude/skills/plan-task/SKILL.md) →
-  [`/groom-task`](../.claude/skills/groom-task/SKILL.md) → [`/implement-task`](../.claude/skills/implement-task/SKILL.md);
-  bugs through [`/debug-task`](../.claude/skills/debug-task/SKILL.md).
+- One task at a time through the skills: [`/plan-task`](claude-skills/skills/plan-task/SKILL.md) →
+  [`/groom-task`](claude-skills/skills/groom-task/SKILL.md) → [`/implement-task`](claude-skills/skills/implement-task/SKILL.md);
+  bugs through [`/debug-task`](claude-skills/skills/debug-task/SKILL.md).
 - Never assume: a business rule, money formula, permission or schema that is not written down → ask
-  ([no-assumptions](../.claude/rules/no-assumptions.md)).
+  ([no-assumptions](claude-skills/rules/no-assumptions.md)).
 - Do only the task; anything else noticed goes under "Observed but not changed" in the report.
 - Agents never push to `master` and never merge; production migrations and deploys are the owner's.
 

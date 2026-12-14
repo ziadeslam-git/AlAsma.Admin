@@ -9,12 +9,12 @@ description: Use when <trigger: what the owner says or does, e.g. "/verb-noun TX
 
 - <Strict rule, imperative, one line.>
 - <What it must never do.>
-- Never relax `CLAUDE.md` or `.claude/rules/` (repo safety: no push to `master`, no merge, no production migration or deploy, no secrets).
+- Never relax `CLAUDE.md` or `engineering/claude-skills/rules/` (repo safety: no push to `master`, no merge, no production migration or deploy, no secrets).
 
 ## Steps
 
 1. Load: <files to read first, by real path>.
 2. <Step.>
 3. <Step.>
-4. Update the task file and every doc the work changed (`.claude/rules/docs-stay-current.md`).
+4. Update the task file and every doc the work changed (`engineering/claude-skills/rules/docs-stay-current.md`).
 5. Report: <what the reply must contain>.

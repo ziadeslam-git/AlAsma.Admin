@@ -2,7 +2,7 @@
 
 One task = one problem = one file. V1 tasks are grouped by the six Notion phases plus the work done after launch.
 This page is the global index and the algorithm every session follows; the rule files in
-[`.claude/rules/`](../../.claude/rules/) are the binding version.
+[`engineering/claude-skills/rules/`](../claude-skills/rules/) are the binding version.
 
 ## Status flow
 
@@ -26,19 +26,19 @@ To Do ──▶ Ready ──▶ In Progress ──▶ Done
 
 | Step | Skill | What it does |
 | --- | --- | --- |
-| 1. Plan | [`/plan-task`](../../.claude/skills/plan-task/SKILL.md) | Turns one request into one `TXXX` file (What, Why, How, Acceptance Criteria, Blockers, Open Questions, Bugs). Asks instead of assuming. No code. |
-| 2. Groom | [`/groom-task TXXX`](../../.claude/skills/groom-task/SKILL.md) | Re-checks a stale task against the code, BRD, TRD, ERD and earlier tasks; asks; rewrites it; applies the readiness gate. |
-| 3. Implement | [`/implement-task TXXX`](../../.claude/skills/implement-task/SKILL.md) | Builds a Ready task bottom-up (Model → DbContext/migration → Repository/UoW → Service → DTO → Controller → Razor view), builds, checks the pages by hand, converts the file to Required / Implemented / Where / Acceptance, updates indexes and docs. |
-| Debug | [`/debug-task`](../../.claude/skills/debug-task/SKILL.md) | Reproduces, finds the root cause, fixes, records the bug in the task's `## Bugs`. |
-| Skills | [`/create-skill`](../../.claude/skills/create-skill/SKILL.md) | Creates or changes a skill. |
+| 1. Plan | [`/plan-task`](../claude-skills/skills/plan-task/SKILL.md) | Turns one request into one `TXXX` file (What, Why, How, Acceptance Criteria, Blockers, Open Questions, Bugs). Asks instead of assuming. No code. |
+| 2. Groom | [`/groom-task TXXX`](../claude-skills/skills/groom-task/SKILL.md) | Re-checks a stale task against the code, BRD, TRD, ERD and earlier tasks; asks; rewrites it; applies the readiness gate. |
+| 3. Implement | [`/implement-task TXXX`](../claude-skills/skills/implement-task/SKILL.md) | Builds a Ready task bottom-up (Model → DbContext/migration → Repository/UoW → Service → DTO → Controller → Razor view), builds, checks the pages by hand, converts the file to Required / Implemented / Where / Acceptance, updates indexes and docs. |
+| Debug | [`/debug-task`](../claude-skills/skills/debug-task/SKILL.md) | Reproduces, finds the root cause, fixes, records the bug in the task's `## Bugs`. |
+| Skills | [`/create-skill`](../claude-skills/skills/create-skill/SKILL.md) | Creates or changes a skill. |
 
 Groom before implementing when the task was planned days ago or other tasks landed since. Human in the loop: the
 owner answers every open question, merges, applies production migrations and deploys
-([repo safety](../../.claude/rules/repo-safety.md)).
+([repo safety](../claude-skills/rules/repo-safety.md)).
 
 ## Task file formats
 
-Planned (open) task, course format ([template](../../.claude/skills/plan-task/templates/task.template.md)):
+Planned (open) task, course format ([template](../claude-skills/skills/plan-task/templates/task.template.md)):
 
 ```text
 # T001 · title
@@ -53,7 +53,7 @@ Status: Ready   Depends on: —
 ## Bugs
 ```
 
-Implemented (historical) task ([template](../../.claude/skills/implement-task/templates/implemented-task.template.md)):
+Implemented (historical) task ([template](../claude-skills/skills/implement-task/templates/implemented-task.template.md)):
 
 ```text
 # P4-02 · title

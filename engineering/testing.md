@@ -33,7 +33,7 @@ vulnerable package. There is no test step.
   in User Secrets. Without it startup stops with `InvalidOperationException`.
 - Startup applies pending migrations to that database, then seeds a SuperAdmin when the `SuperAdmin` settings are
   set (User Secrets). Run only against a local database, never with the production connection string
-  ([repo safety](../.claude/rules/repo-safety.md)).
+  ([repo safety](claude-skills/rules/repo-safety.md)).
 - For each role, use a local account: the seeded SuperAdmin, then an Admin and an author created in the app.
 
 ## Manual check

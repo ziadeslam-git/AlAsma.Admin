@@ -7,9 +7,10 @@ custom cookie auth with role claims (no Identity), Generic Repository + Unit of 
 ## Start of every session
 
 1. Read [`engineering/README.md`](engineering/README.md) first, then only the task file and the docs the work needs.
-2. Follow the rules in `.claude/rules/`: no-assumptions, task-workflow, docs-stay-current, bugs-trace-to-tasks,
+2. Follow the rules in `engineering/claude-skills/rules/`: no-assumptions, task-workflow, docs-stay-current, bugs-trace-to-tasks,
    repo-safety. Repo safety wins over everything else.
-3. Use the skills in `.claude/skills/` for task work.
+3. Use the skills in `engineering/claude-skills/skills/` for task work (Claude Code finds them through the stubs in
+   `.claude/skills/`).
 
 ## Commands
 
