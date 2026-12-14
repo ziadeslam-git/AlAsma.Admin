@@ -1,0 +1,78 @@
+# T003 · المصدر في الشاشات والتقارير (source in views, reports and exports)
+Status: Blocked   Depends on: T001
+
+## What
+
+After T001 a sale knows its source, but no page, report or export shows it, and staff cannot see store sales apart
+from exhibition sales. Show the source as a column and a filter on the Sales list, the author report (`ByAuthor`) and
+the author dashboard; add it to the Word and PDF exports; split the admin dashboard by source.
+
+## Why
+
+- R2 «المبيعات اللي هتبقى من المتجر هيتكتب قصادها من المتجر …».
+- R7 «من ناحية الفرونت اند او من ناحية الفيو بقى، طالما احنا شغالين على الام في سي».
+- [integration.md § Changes in this repo](../../integration.md#changes-in-this-repo), row T003.
+- [BRD § Store integration (V2)](../../BRD.md#store-integration-v2): store sales go to the same Sales records, marked
+  by source (answers the earlier open question on internal and online sales in the same reports).
+
+## How
+
+1. Model: no change (`Sale.Source` from T001).
+2. DbContext / migration: no schema change.
+3. Repository / UoW: no change.
+4. Service:
+   - `Services/SaleService.cs` `GetAllSalesPaginatedAsync` (`:71-112`) takes an optional source filter applied in SQL
+     next to the search (`:78-88`), before the count and the three sums (`:91-101`), so the summary cards follow it.
+   - Bulk edit builds its own copy of the Index filter (`Areas/Admin/Controllers/SaleController.cs:76-91`, "same logic
+     as Index"): it takes the same source filter, so it never touches rows the page does not show.
+   - `Services/DashboardService.cs` `GetAdminDashboardAsync` (`:52-123`): gross revenue (`:65-66`) and sales count
+     (`:60`) also per source, in SQL. `GetAuthorDashboardAsync` (`:125-200`) and `GetAuthorSalesExportAsync`
+     (`:202-265`) carry `Source` on each sale through the shared projection (`:27-50`, from T001). Money formulas do
+     not change ([BRD § Financial logic](../../BRD.md#financial-logic)).
+5. DTO: `DTOs/Dashboard/AdminDashboardDto.cs` (`:7-16`) gets the per-source values; `SaleListDto.Source` (T001) feeds
+   every list and export.
+6. Controller: `SaleController.Index` (`:45-63`) takes a `source` query value, keeps it in `ViewBag` and in the pager
+   and bulk-edit form; `ByAuthor` (`:207-214`) and the Author area `DashboardController.Index`
+   (`Areas/Author/Controllers/DashboardController.cs:29-40`) take the same filter for the sales list. Exports
+   (`SaleController.cs:216-259`; Author exports in `Areas/Author/Controllers/DashboardController.cs:42-60`) keep exporting every row, with the source column.
+7. Razor view and exports:
+   - `Areas/Admin/Views/Sale/Index.cshtml`: a source column next to «المنفذ» in the table header (`:82-83`) and the
+     phone card pills (`:134`); source filter chips beside the search-field chips (`:20`, `:62-70`).
+   - `Views/Shared/_AuthorDashboard.cshtml`: source column in the sales table (`:105`, `:116`) and cards (`:124-136`);
+     used by `/Admin/Sale/ByAuthor/{id}` and `/Author/Dashboard`.
+   - `Areas/Admin/Views/Dashboard/Index.cshtml`: the split next to the KPIs (`:66-70`), per Q2.
+   - `Services/ExportService.cs`: `BuildAllSalesHtml` (`:148`, header `:184`, row `:160-161`) and `BuildAuthorSalesHtml`
+     (`:16`, row `:26-27`, header `:109`) get a source column. `Services/PdfExportService.cs`: `BuildAllSalesPdf`
+     (`:82-92`) and `BuildAuthorSalesPdf` (`:65-67`) the same.
+   - Badge or chip styles from `UI/Components.cs` (`Badges`, `:35`) and [design-system](../../design-system/README.md);
+     no new CSS unless the design system has no fitting component.
+
+## Acceptance Criteria
+
+- [ ] `/Admin/Sale` (SuperAdmin, Admin) shows the source of every row in the table and the phone cards.
+- [ ] The source filter on `/Admin/Sale` shows only manual or only store rows; the count, net total, quantity and
+      expenses cards match the filtered rows by hand ([BRD § Financial logic](../../BRD.md#financial-logic)); paging
+      keeps the filter.
+- [ ] Bulk edit with a source filter changes only the rows the page shows.
+- [ ] `/Admin/Sale/ByAuthor/{id}` and `/Author/Dashboard` show the source column; an author sees only his own rows.
+- [ ] All-sales Word and PDF and the per-author Word and PDF have the source column; Arabic joins and reads right to left.
+- [ ] `/Admin/Dashboard` shows the split agreed in Q2, and the totals still equal today's totals when added up.
+- [ ] `dotnet build AlAsma.Admin/AlAsma.Admin.csproj`: 0 errors, no new warnings.
+- [ ] Manual check of every page above as each role that sees it, phone and laptop width, light and dark, with at
+      least one store row inserted by hand in the local database.
+
+## Blockers
+
+- Q1 and Q2 unanswered (no D-id).
+- T001 not Done.
+
+## Open Questions
+
+- Q1: What Arabic text marks the source? R2 gives «من المتجر» for store rows; what do manual (exhibition) rows show,
+  and what is the column header? (no D-id; R2) -> Answer: unanswered (Ziad)
+- Q2: Which dashboard numbers are split by source: gross revenue and sales count only, or also the average sale and
+  the trend chart? (no D-id; integration.md row T003) -> Answer: unanswered (Ziad)
+
+## Bugs
+
+None recorded.

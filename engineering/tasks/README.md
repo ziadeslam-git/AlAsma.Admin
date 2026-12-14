@@ -4,6 +4,29 @@ One task = one problem = one file. V1 tasks are grouped by the six Notion phases
 This page is the global index and the algorithm every session follows; the rule files in
 [`engineering/claude-skills/rules/`](../claude-skills/rules/) are the binding version.
 
+## Now
+
+The task whose turn it is ([reading route](../claude-skills/rules/reading-route.md), step 2). Take the first row,
+In Progress or Ready, whose Waits on is empty. Blocked and To Do rows are not started; each says what it waits on.
+Update this table whenever a task changes status (2026-12-14). Rows follow the store-link
+[order of work](../integration.md#order-of-work).
+
+| Order | Task | Status | Waits on |
+| --- | --- | --- | --- |
+| 1 | [T010 أول مشروع اختبارات](v2/T010-first-test-project.md) | Blocked | Ziad: add a test project, framework, test database (Q1–Q3); D4, D5, D6, D11 |
+| 2 | [T001 مصدر البيع ومرجع المتجر](v2/T001-sale-source-external-ref.md) | Blocked | Ziad approves the schema change (Q1) |
+| 3 | [T002 مبيعات المتجر للقراءة فقط](v2/T002-store-sales-read-only.md) | Blocked | D10; T001 |
+| 4 | [T003 المصدر في الشاشات والتقارير](v2/T003-source-in-views-reports.md) | Blocked | Ziad: source labels, dashboard split (Q1–Q2); T001 |
+| 5 | [T004 ربط المؤلف بالمتجر](v2/T004-author-store-link-column.md) | Blocked | D7, D8; schema approval and soft-delete rule (Q3–Q4) |
+| 6 | [T005 عميل المتجر والإعدادات](v2/T005-store-client-settings.md) | Blocked | D1, D12; health check place (Q3); AlAsmaPro V2-32 |
+| 7 | [T007 ربط مؤلفي المتجر](v2/T007-store-authors-link-page.md) | Blocked | D7, D8; unlink rule (Q3); T004, T005, AlAsmaPro V2-34 |
+| 8 | [T006 عامل مزامنة المبيعات](v2/T006-store-sales-sync-worker.md) | Blocked | D1–D6, D11, D12; Q1–Q4; T001, T004, T005, T010, AlAsmaPro V2-33 |
+| 9 | [T008 صفحة حالة المزامنة](v2/T008-store-sync-status-page.md) | Blocked | D1, D12; T006 |
+| 10 | [T009 عرض التواريخ بتوقيت مصر](v2/T009-egypt-time-display.md) | To Do | Its turn after T008; `/groom-task` first |
+
+No task is Ready until Ziad answers D1–D12 in [integration.md § Owner decisions](../integration.md#owner-decisions).
+Every V1 task is Done ([Index](#index)).
+
 ## Status flow
 
 ```text
@@ -86,6 +109,8 @@ Problems from the Notion Code Review page sit in the task that built that code, 
 - Post-launch tasks: `PL-01`, `PL-02`, … in date order, one per real change set.
 - New tasks: next repo-wide number = highest `TXXX` under `engineering/tasks/` + 1 (the first is `T001`) →
   `TXXX-short-english-slug.md` (slug 2–5 lowercase English words). The folder is chosen with the owner.
+- New integration tasks (the store link) live in [`tasks/v2/`](v2/README.md), one flat list with no weeks (Ziad,
+  2026-12-14).
 
 ## Index
 
@@ -98,6 +123,7 @@ Problems from the Notion Code Review page sit in the task that built that code, 
 | V1 | 5 | [phase-05-dashboards](v1/phase-05-dashboards/README.md) | لوحات التحكم (Admin + Author + Statistics) | Done · 4/4 |
 | V1 | 6 | [phase-06-polish-superadmin](v1/phase-06-polish-superadmin/README.md) | Polish, Error Handling & SuperAdmin Admin Management | Done · 6/6 |
 | V1 | after launch | [post-launch](v1/post-launch/README.md) | Work after Phase 6 (git history + Code Review / Prompts) | Done · 17/17, open bugs listed in the folder |
+| V2 | store integration (no weeks) | [v2](v2/README.md) | الربط مع المتجر (Store integration) | Proposed · 0/10 Done (9 Blocked, 1 To Do) |
 
 Counts come from each folder README's `Status:` line; a phase README notes where the code differs from Notion.
 

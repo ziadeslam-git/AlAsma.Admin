@@ -7,6 +7,7 @@ description: Use when the owner asks to plan new work on AlAsma.Admin (a feature
 
 ## Rules
 
+- Reading route first: steps 1 to 3 of `engineering/claude-skills/rules/reading-route.md` before this skill's own reads, and nothing outside the route's step 4 table.
 - Architecture & DB first: read `engineering/architecture.md` and `engineering/ERD.md` before planning, and state whether the database must change.
 - Take the task input and requirements from the owner; docs and code only confirm them.
 - Zero assumptions: never put an assumed business rule, money formula, role permission, schema or message in a task. Ask, with options and a recommendation (`engineering/claude-skills/rules/no-assumptions.md`).

@@ -13,3 +13,5 @@
 - Cancelled needs the reason in `## Notes`.
 - Every status change updates the task's row in its folder README and the counts in `engineering/tasks/README.md` in the same change.
 - Groom before implementing when the task was planned days ago or other tasks landed since.
+- New store-link tasks (the integration with AlAsmaPro, `engineering/integration.md`) live in `engineering/tasks/v2/`, numbered `TXXX` like any new task, with no week folders (Ziad, 2026-12-14: «وتعملها لي كتاسكات … ما فيهوش اسابيع»).
+- The task whose turn it is: the first row of the Now table in `engineering/tasks/README.md`, In Progress or Ready, whose Waits on is empty. A new task gets its row there when it is planned, and every status change updates that row in the same change.

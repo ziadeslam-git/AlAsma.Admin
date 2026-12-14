@@ -4,11 +4,15 @@
 project `AlAsma.Admin/`), EF Core 10 Code First on SQL Server, Razor views in three Areas (Admin, Author, SuperAdmin),
 custom cookie auth with role claims (no Identity), Generic Repository + Unit of Work + services. No test project.
 
+## Session start: the reading route
+
+Before any work, follow [`engineering/claude-skills/rules/reading-route.md`](engineering/claude-skills/rules/reading-route.md) step by step: rules → `engineering/README.md` → the task whose turn it is (`engineering/tasks/README.md` → Now) → the task file → only the sources the task touches → the skill. Never read outside the route; ask instead.
+
 ## Start of every session
 
 1. Read [`engineering/README.md`](engineering/README.md) first, then only the task file and the docs the work needs.
-2. Follow the rules in `engineering/claude-skills/rules/`: no-assumptions, task-workflow, docs-stay-current, bugs-trace-to-tasks,
-   repo-safety. Repo safety wins over everything else.
+2. Follow the rules in `engineering/claude-skills/rules/`: reading-route, no-assumptions, task-workflow, docs-stay-current,
+   bugs-trace-to-tasks, repo-safety, integration-contract. Repo safety wins over everything else.
 3. Use the skills in `engineering/claude-skills/skills/` for task work (Claude Code finds them through the stubs in
    `.claude/skills/`).
 
@@ -28,4 +32,5 @@ Verify = build + manual check of the affected Razor page with each role that see
 - `/groom-task TXXX`: check a stale task against the code, BRD, TRD and earlier tasks; ask; rewrite it.
 - `/implement-task TXXX`: build a Ready task bottom-up, verify, convert the task file, update indexes and docs.
 - `/debug-task`: reproduce, find the root cause, fix, record it in the task's `## Bugs`.
+- `/integration-task TXXX`: the store link with AlAsmaPro (`engineering/integration.md`, `engineering/tasks/v2/`): check the owner decisions and the twin task, then plan or build this repo's half; keep the Contract the same in both repos.
 - `/create-skill`: create or change a skill in this repo.

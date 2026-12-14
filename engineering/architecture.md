@@ -98,3 +98,38 @@ Areas/*/Controllers, Controllers ──▶ Interfaces (services) ──▶ Servi
 - Controllers depend on service interfaces; known exceptions: `AccountController` → `AppDbContext`,
   `AdminManagementController` → `IUnitOfWork`, `SaleController.BulkEditExpenses` → `IUnitOfWork` query.
 - Views never call services or the database.
+
+## Store integration (Proposed)
+
+Nothing here exists yet (2026-12-14). Where the store-link parts go when the [tasks/v2](tasks/v2/README.md) tasks
+land; architecture and contract: [integration.md](integration.md). The dependency direction above does not change:
+the worker is one more caller of services, and no controller talks to the store.
+
+```text
+AlAsma.Admin/
+├── Program.cs                    + StoreIntegration options, AddHttpClient<IStoreClient, StoreClient>, AddHealthChecks,
+│                                   AddHostedService<StoreSyncWorker>                      (T005, T006)
+├── Models/                       + SaleSource enum; Sale.Source, Sale.ExternalRef (T001); Author.StoreAuthorId (T004);
+│                                   StoreSyncState, StoreSyncUnmapped (T006)
+├── Data/                         + one additive migration per schema task, same change in schema.sql
+├── Interfaces/                   + IStoreClient (T005), sync and author-link service interfaces (T006, T007)
+├── Repositories/UnitOfWork.cs    + StoreSyncStates, StoreSyncUnmapped repositories (T006)
+├── Services/StoreIntegration/    + StoreClient (typed HttpClient), StoreSalesSyncService, StoreSyncWorker
+│                                   (BackgroundService), StoreAuthorLinkService               (T005, T006, T007)
+├── DTOs/StoreIntegration/        + Contract feed DTOs, store-author list item, sync status view model
+└── Areas/SuperAdmin/             + StoreAuthorsController + Views/StoreAuthors (T007),
+                                    StoreSyncController + Views/StoreSync (T008)
+```
+
+```text
+StoreSyncWorker (hosted, own DI scope) ──▶ IStoreSalesSyncService ──▶ IStoreClient ──HTTPS + X-Integration-Key──▶ AlAsmaPro feeds
+                                                   │
+                                                   └──▶ ISaleService (TotalAmount) + IUnitOfWork ──▶ AppDbContext
+Areas/SuperAdmin/Controllers (StoreAuthors, StoreSync) ──▶ service interfaces ──▶ (same as above)
+```
+
+- `IStoreClient` lives in `Interfaces/`, its class in `Services/StoreIntegration/`; only services call it.
+- The worker writes only through `IUnitOfWork`, one `SaveChangesAsync` per page; `TotalAmount` still comes only from
+  `SaleService`.
+- Store rows are shown by the existing Sales pages, author report, dashboards and exports (T003); the Sales controller
+  never calls the store.

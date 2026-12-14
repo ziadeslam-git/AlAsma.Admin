@@ -13,16 +13,23 @@ dotnet run --project AlAsma.Admin/AlAsma.Admin.csproj   # local database only: m
 
 ## Start here
 
-For a new Claude Code session:
+Every session follows one path, written in
+[`claude-skills/rules/reading-route.md`](claude-skills/rules/reading-route.md), and never reads outside it:
 
-1. This file, then [`../CLAUDE.md`](../CLAUDE.md) and the rules in [`claude-skills/rules/`](claude-skills/rules/)
-   (repo safety first).
-2. [tasks/README.md](tasks/README.md): status flow, readiness gate, the plan → groom → implement loop, the index.
-3. The task file you work on (and its folder README).
-4. Only the sections the task touches: [BRD](BRD.md) for business and money rules, [TRD](TRD.md) for technical
-   rules, [ERD](ERD.md) for tables, [architecture](architecture.md) for where code lives,
-   [design-system](design-system/README.md) for anything visible.
-5. [conventions](conventions.md) and its Definition of done, [testing](testing.md) for the build and the manual check.
+1. The rules: [`../CLAUDE.md`](../CLAUDE.md) (this repo has no `AGENTS.md`), then
+   [`claude-skills/rules/`](claude-skills/rules/) (repo safety first).
+2. This file, for the map below (headings only).
+3. The task whose turn it is: [tasks/README.md](tasks/README.md#now) → Now, or the task the owner named, and its
+   folder README (a phase folder, or [tasks/v2](tasks/v2/README.md) for the store link).
+4. The task file, whole.
+5. Only the sources the task touches (the route's table): [BRD](BRD.md) for business and money rules, [TRD](TRD.md)
+   for technical rules, [ERD](ERD.md) for tables, [architecture](architecture.md) for where code lives,
+   [design-system](design-system/README.md) for anything visible, [conventions](conventions.md) and its Definition of
+   done, [testing](testing.md) for the build and the manual check, [integration](integration.md) for the store link.
+6. The skill for the work: plan, groom, implement, debug, integration-task or create-skill
+   ([claude-skills/README.md](claude-skills/README.md)).
+
+Ready prompts that start a session down this path: [claude-skills/prompts.md](claude-skills/prompts.md).
 
 ## Documentation
 
@@ -110,10 +117,30 @@ For a new Claude Code session:
 - Behaviour (`wwwroot/js/app.js`)
 - Differences from the handoff
 
+### [`integration.md`](integration.md)
+
+The store link between this admin and AlAsmaPro (the online store): requirements in Ziad's words, the two systems
+today, the Contract (authentication, delivered-sales feed, store-authors feed, errors), how a store line becomes an
+admin sale, authors and identity, the changes on each side, the order of work, the owner decisions D1–D12 and the
+risks. Status: Proposed. Read it for any task in [`tasks/v2/`](tasks/v2/README.md) or any change to the link.
+
+- Requirements
+- The two systems today
+- Target picture
+- Contract
+- Mapping a store line to an admin sale
+- Authors and identity
+- Changes in this repo
+- Changes on the store side
+- Order of work
+- Owner decisions
+- Risks
+
 ## Tasks
 
 ### [`tasks/README.md`](tasks/README.md)
 
+- Now (the task whose turn it is)
 - Status flow
 - The loop: plan → groom → implement
 - Task file formats
@@ -133,6 +160,7 @@ For a new Claude Code session:
 | [v1/phase-05-dashboards](tasks/v1/phase-05-dashboards/README.md) | Phase 5 — Admin and Author dashboards, statistics |
 | [v1/phase-06-polish-superadmin](tasks/v1/phase-06-polish-superadmin/README.md) | Phase 6 — Polish, error handling, SuperAdmin Admin management |
 | [v1/post-launch](tasks/v1/post-launch/README.md) | Work after Phase 6, from git history and the Code Review / Prompts pages |
+| [v2](tasks/v2/README.md) | The store link with AlAsmaPro (`TXXX` tasks, no weeks), from [integration.md](integration.md) |
 
 ## `claude-skills/`
 
@@ -145,8 +173,12 @@ Rules (binding for every session):
 - [`task-workflow.md`](claude-skills/rules/task-workflow.md) — status flow, readiness gate, IDs, one task at a time.
 - [`docs-stay-current.md`](claude-skills/rules/docs-stay-current.md) — which doc changes with which kind of work.
 - [`bugs-trace-to-tasks.md`](claude-skills/rules/bugs-trace-to-tasks.md) — every bug is a line in its task's `## Bugs`.
+- [`reading-route.md`](claude-skills/rules/reading-route.md) — the one reading path for every session; the task whose
+  turn it is comes from the Now table.
 - [`repo-safety.md`](claude-skills/rules/repo-safety.md) — no push to `master`, no merge, no production migration or
   deploy, no secrets.
+- [`integration-contract.md`](claude-skills/rules/integration-contract.md) — the store link: one Contract in both
+  repos, twin tasks, no shared database, no decision by a session.
 
 Skills:
 
@@ -154,7 +186,10 @@ Skills:
 - [`/groom-task`](claude-skills/skills/groom-task/SKILL.md) + [groom report template](claude-skills/skills/groom-task/templates/groom-report.template.md)
 - [`/implement-task`](claude-skills/skills/implement-task/SKILL.md) + [implemented task template](claude-skills/skills/implement-task/templates/implemented-task.template.md)
 - [`/debug-task`](claude-skills/skills/debug-task/SKILL.md) + [bug entry template](claude-skills/skills/debug-task/templates/bug-entry.template.md)
+- [`/integration-task`](claude-skills/skills/integration-task/SKILL.md) + [twin task note template](claude-skills/skills/integration-task/templates/twin-task-note.template.md) + [contract change checklist](claude-skills/skills/integration-task/templates/contract-change-checklist.template.md)
 - [`/create-skill`](claude-skills/skills/create-skill/SKILL.md) + [skill template](claude-skills/skills/create-skill/templates/SKILL.template.md)
+
+Ready prompts in Arabic for every kind of session: [`prompts.md`](claude-skills/prompts.md).
 
 Owner's documents, read as sources and never edited by a task unless it says so: root `README.md`,
 `SYSTEM_FEATURES_AND_SCALABILITY.md`, `docs/design/`.

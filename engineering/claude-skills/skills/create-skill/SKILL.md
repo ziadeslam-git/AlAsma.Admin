@@ -7,6 +7,7 @@ description: Use when the owner asks to create, add or change a skill in this re
 
 ## Rules
 
+- Reading route first: steps 1 to 3 of `engineering/claude-skills/rules/reading-route.md` before this skill's own reads, and nothing outside the route's step 4 table.
 - A skill is one instruction file for a kind of work that repeats; written once, any new agent can use it.
 - Project skill is the default here: `engineering/claude-skills/skills/<name>/SKILL.md`, saved in the repo, because it is tied to this repo's tasks and docs.
 - Personal skill (`~/.claude/skills/<name>/SKILL.md`) only for a habit that fits all of the owner's projects; ask before making one.

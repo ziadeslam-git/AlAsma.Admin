@@ -151,6 +151,72 @@ No other indexes: searches on book, store and name run as `LIKE` scans.
 - Namespaces: the first two migrations and the snapshot use `AlAsma.Admin.Migrations`, the third
   `AlAsma.Admin.Data.Migrations`.
 
+## Proposed (V2 store integration)
+
+**None of this exists in the code yet.** Proposed on 2026-12-14 for the store link ([integration.md](integration.md),
+[tasks/v2](tasks/v2/README.md)); each change needs the owner's approval, is one additive migration (nullable or
+defaulted columns, new tables only), updates `Data/schema.sql` and this file, and is applied to production by the owner.
+When a task lands, its lines move from here into the sections above.
+
+New columns:
+
+| Table | Column | Type | Null | Default | Notes | Task |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Sales` | `Source` | tinyint (enum `SaleSource`: Manual = 1, Store = 2) | no | 1 | Every existing row becomes Manual; Store only from the sync worker | [T001](tasks/v2/T001-sale-source-external-ref.md) |
+| `Sales` | `ExternalRef` | nvarchar(100) | yes | | The store feed's `lineKey`; unique filtered index when not null | [T001](tasks/v2/T001-sale-source-external-ref.md) |
+| `Authors` | `StoreAuthorId` | int | yes | | The store's `Catalog.Author.Id`; unique filtered index when not null; the only link between the two systems | [T004](tasks/v2/T004-author-store-link-column.md) |
+| `Authors` | `Email` | nvarchar (length set with D8) | yes | | Only if D8 allows the admin to keep the store email | [T004](tasks/v2/T004-author-store-link-column.md) |
+
+New tables ([T006](tasks/v2/T006-store-sales-sync-worker.md)); both on `BaseEntity` (`Id`, `CreatedAt`, `UpdatedAt`):
+
+| Table | Columns | Notes |
+| --- | --- | --- |
+| `StoreSyncStates` | `Feed`, `Cursor`, `LastRunAt`, `LastSuccessAt`, `LastError` | One row per feed; the cursor is opaque (the store encodes it); lengths of `Feed` and `Cursor` open (T006 Q2) |
+| `StoreSyncUnmapped` | `LineKey` (unique), `StoreAuthorId`, `AuthorName`, `BookTitle`, `Quantity`, `UnitPrice`, `SaleDate`, `FirstSeenAt` | Store lines whose author is not linked yet; moved into `Sales` on the next run after SuperAdmin links the author |
+
+New indexes:
+
+| Name (proposed) | On | Kind |
+| --- | --- | --- |
+| unique filtered index | `Sales.ExternalRef` | Unique where `ExternalRef IS NOT NULL` |
+| unique filtered index | `Authors.StoreAuthorId` | Unique where `StoreAuthorId IS NOT NULL` (covers soft-deleted rows, as `IX_Authors_Code` does) |
+| unique index | `StoreSyncUnmapped.LineKey` | Unique |
+
+```mermaid
+erDiagram
+    Authors ||--o{ Sales : "AuthorId (nullable)"
+    Authors {
+        int StoreAuthorId "PROPOSED, null, unique when set"
+        nvarchar Email "PROPOSED, only if D8"
+    }
+    Sales {
+        tinyint Source "PROPOSED, default 1 Manual, 2 Store"
+        nvarchar100 ExternalRef "PROPOSED, null, unique when set"
+    }
+    StoreSyncStates {
+        int Id PK
+        nvarchar Feed "PROPOSED"
+        nvarchar Cursor "PROPOSED"
+        datetime2 LastRunAt
+        datetime2 LastSuccessAt
+        nvarchar LastError
+    }
+    StoreSyncUnmapped {
+        int Id PK
+        nvarchar100 LineKey UK
+        int StoreAuthorId
+        nvarchar AuthorName
+        nvarchar200 BookTitle
+        int Quantity
+        decimal UnitPrice
+        datetime2 SaleDate
+        datetime2 FirstSeenAt
+    }
+```
+
+`StoreSyncUnmapped.StoreAuthorId` points to the store, not to `Authors.Id`: no foreign key. The mermaid types
+without a length follow the [Contract](integration.md#contract) field types and are set in the task.
+
 ## Differences from the Notion ERD page
 
 - Notion: `Sale.AuthorId` required; code: nullable since the first migration.

@@ -10,7 +10,9 @@ Notion pages and the code disagree, the code is today's truth and the difference
   per-author reports. Arabic only, RTL, used on laptops and phones; finished and in real use in production.
 - Goal (PRD, 2026-03-07): one place where staff record every sale of an author's book and every author sees only
   his own sales, contract countdown and net profit.
-- Not a store: no customers, orders, stock or payments (those are the [Future direction](#future-direction)).
+- Not a store: no customers, orders, stock or payments (those are the [Future direction](#future-direction)). The
+  admin will receive the store's sales (V2, see [integration.md](integration.md) and
+  [Store integration (V2)](#store-integration-v2)).
 
 ## Users and roles
 
@@ -21,6 +23,10 @@ Notion pages and the code disagree, the code is today's truth and the difference
 | Author | مؤلف | Contracted author | SuperAdmin (المؤلفون) |
 
 All three are rows of the same `Authors` table, told apart by `Role`; login is Code + Password for everyone.
+
+Store authors (authors with an account on the online store) are linked to their admin `Author` row by
+`StoreAuthorId` (Proposed, [T004](tasks/v2/T004-author-store-link-column.md) /
+[T007](tasks/v2/T007-store-authors-link-page.md)); their admin login stays Code + Password, made by hand by SuperAdmin.
 
 | Action | SuperAdmin | Admin | Author |
 | --- | --- | --- | --- |
@@ -201,6 +207,33 @@ README roadmap. Nothing here is built.
   QR is on the books; licensed metadata source; internal and online sales in the same reports (recommended yes, by
   channel); one author per book or several authors/translators/editors.
 - README roadmap also lists Excel export (not built).
+
+## Store integration (V2)
+
+Status: Proposed (2026-12-14); nothing is built. Architecture, contract and mapping:
+[integration.md](integration.md); tasks: [tasks/v2](tasks/v2/README.md).
+
+Requirements, from Ziad's request (2026-12-14), in his words:
+
+| ID | Requirement | Ziad's words |
+| --- | --- | --- |
+| R1 | Every sale on the store is recorded in the admin's sales records. | «المبيعات اللي تحصل على المتجر وكده تتسجل في الاسم ادمن … في السجلات بتاع الادمن» |
+| R2 | A store sale is marked as coming from the store; exhibition sales stay entered by hand in the admin. | «المبيعات اللي هتبقى من المتجر هيتكتب قصادها من المتجر … المبيعات اللي من المعرض كده كده هي بتتحدد من قلب الادمن» |
+| R3 | The sale is credited to its author. | «وبرضه تتسجل للمؤلف في الجزئية ديت» |
+| R4 | Authors who have an account on the store exist in the admin. | «المؤلف اللي هيتعمل له حساب على الاسم ادمن اللي معمولين على المتجر يبقوا موجودين في الاسم ادمن» |
+| R5 | Identity changes: the store and the admin create author accounts differently. | «في شوية تعديلات كده في فكرة الايدنتيتي … هناك في تسجيل بالجيميل … في الاسماء ادمن مفيش الكلام ده، احنا اللي بنعمل الحسابات بايدينا» |
+| R6 | The backend gets new columns (the source of a sale). | «والباك اند ان في خانات هتبقى زيادة» |
+| R7 | The admin's views (MVC) change to show the new data. | «من ناحية الفرونت اند او من ناحية الفيو بقى، طالما احنا شغالين على الام في سي» |
+| R8 | Tasks live in the admin; the store side goes to V2 of AlAsmaPro and alasma-web. | «هتبقى موجودة في الاسماء ادمن … وهنضيف برضو التاسكات ديت لفيرجن 2 في الاسماء برو … والاسماء ويب» |
+
+- Answered by this request (2026-12-14): the earlier open owner question "internal and online sales in the same
+  reports" ([Future direction](#future-direction), owner decisions needed first) is answered by Ziad's request: store
+  sales go to the same Sales records, marked by their source (R1, R2).
+- Everything else is open. The decisions D1–D12 (how data crosses, when an order counts, which books, several
+  authors, price per copy, `BasicExpenses`, how authors come in, email, Gmail sign-in, read-only store rows, texts,
+  timing) are listed once, with options and recommendations, in
+  [integration.md § Owner decisions](integration.md#owner-decisions). No business rule here changes until Ziad
+  answers them there.
 
 ## Notion vs code
 

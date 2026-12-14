@@ -116,6 +116,36 @@ on every response (`Program.cs:143`), plus HTTPS redirection.
   dependency-free `wwwroot/js/app.js` loaded by `_Layout`; validation scripts per form page.
 - Design rules and components: [design-system](design-system/README.md).
 
+## Store integration (Proposed)
+
+Status: Proposed (2026-12-14); nothing is built and nothing here is a decision until Ziad answers D1–D12 in
+[integration.md § Owner decisions](integration.md#owner-decisions). Architecture and contract:
+[integration.md](integration.md); tasks: [tasks/v2](tasks/v2/README.md).
+
+- Pull model (D1, recommended): the admin calls two read-only store endpoints (Feed 1 delivered sales, Feed 2 store
+  authors, [Contract](integration.md#contract)); the store never calls the admin, and the admin gets no public API.
+  The two databases stay separate: no connection to the store database, no cross-database query.
+- Typed `HttpClient` behind `IStoreClient` (`Services/StoreIntegration/`), registered in `Program.cs`; header
+  `X-Integration-Key`; HTTPS only ([T005](tasks/v2/T005-store-client-settings.md)).
+- Hosted worker (`BackgroundService`) that runs every `IntervalMinutes` in its own DI scope, one run at a time, and
+  does nothing while `Enabled` is off ([T006](tasks/v2/T006-store-sales-sync-worker.md)).
+- Settings keys: `StoreIntegration:BaseUrl`, `StoreIntegration:ApiKey`, `StoreIntegration:Enabled`,
+  `StoreIntegration:IntervalMinutes`. Values in User Secrets / hosting settings, never in `appsettings.json` or Git;
+  `appsettings.Example.json` gets placeholders only.
+- The key is never logged: on a feed error the worker logs the feed and the HTTP status only, keeps its cursor, and
+  tries again on the next run ([Contract § Errors](integration.md#errors)).
+- Idempotency by a unique `Sales.ExternalRef` (filtered unique index when not null) and a unique
+  `StoreSyncUnmapped.LineKey`: the same store line can never be inserted twice
+  ([T001](tasks/v2/T001-sale-source-external-ref.md)).
+- One transaction per page: the page's rows and the new cursor are saved in one `SaveChangesAsync`, so a failed page
+  leaves no rows and the cursor unchanged.
+- `TotalAmount` of a store row comes from the same `SaleService.CalculateTotal`; no second copy of the formula.
+- Health check (`AddHealthChecks`) that reports whether the store answers with the key; where it is shown is an open
+  question in T005.
+- Store rows (`Sale.Source = Store`) are read-only if D10 is answered as recommended
+  ([T002](tasks/v2/T002-store-sales-read-only.md)); dates arrive in UTC and are shown in Egypt time
+  ([T009](tasks/v2/T009-egypt-time-display.md)).
+
 ## Technical decisions
 
 | Decision | Why | Where |
@@ -133,6 +163,10 @@ on every response (`Program.cs:143`), plus HTTPS redirection.
 | Word as HTML, PDF with QuestPDF | Arabic RTL reports without Office on the server | `Services/` |
 | Secrets outside `appsettings.json` | Connection string and seed credentials must not be in Git | `4dcb1d6`, `e587e92` |
 | Plain CSS tokens instead of Bootstrap/Tailwind | Al-Asma Pro brand applied in Oct 2026 | `010ccf7` |
+| Proposed (D1): the admin pulls from the store (typed `HttpClient` + hosted worker) | Fewest moving parts; nothing is lost when either side is down; the admin stays without a public API | [integration.md](integration.md#target-picture), T005, T006 |
+| Proposed (D10): store sales read-only in the admin | A deleted store row would come back on the next sync; corrections happen in the store | [integration.md](integration.md#owner-decisions), T002 |
+| Proposed (D7, D8): authors linked by `Author.StoreAuthorId` only, admin logins still made by hand | Two separate logins; no personal data copied unless D8 allows it | [integration.md](integration.md#authors-and-identity), T004, T007 |
+| Proposed (D12): sync every `IntervalMinutes` (recommended 15) | Store sales show up within minutes, from the store's first delivered order | [integration.md](integration.md#owner-decisions), T005, T006 |
 
 ## Known technical debt
 
