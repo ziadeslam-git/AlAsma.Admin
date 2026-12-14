@@ -19,8 +19,7 @@ cursor.
 - [integration.md § Contract, Feed 1](../../../integration.md#feed-1--delivered-sales),
   [§ Mapping](../../../integration.md#mapping-a-store-line-to-an-admin-sale) and
   [§ Changes in this repo](../../../integration.md#changes-in-this-repo), row V2-A08 and the new tables.
-- Waits on Q1–Q7 below, [V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md) (text for store rows),
-  [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account) and AlAsmaPro V2-33 (open
+- Waits on Q1–Q7 below, [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account) and AlAsmaPro V2-33 (open
   questions: which books, several authors, price per copy), all unanswered.
 
 ## How
@@ -52,8 +51,8 @@ cursor.
      case, that is not soft-deleted (Q3) and has `Role == "Author"` (Q7); no email or no such account → add to
      `StoreSyncUnmapped`; found → add a `Sale` mapped as in
      [§ Mapping](../../../integration.md#mapping-a-store-line-to-an-admin-sale): `AuthorId` of that account,
-     `BookTitle`, `SalePrice = unitPrice`, `Quantity`, `BasicExpenses` per Q5, `StoreLocation` and `CreatedByName` per
-     [V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md), `CreatedById = null`,
+     `BookTitle`, `SalePrice = unitPrice`, `Quantity`, `BasicExpenses` per Q5, `StoreLocation` and `CreatedByName` «المتجر الإلكتروني»
+     ([V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md)), `CreatedById = null`,
      `SaleDate = deliveredAt`.
    - `TotalAmount` comes from the one formula in `SaleService.CalculateTotal` (`Services/SaleService.cs:21-30`; TRD §
      Technical decisions: services own calculations). Add an `ISaleService` method that builds a store `Sale` without
@@ -103,8 +102,7 @@ AlAsmaPro V2-34 (Feed 2, whose `email` is the matching key). The money rules (se
 ## Blockers
 
 - Q1–Q7 unanswered.
-- Waits on [V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md) (text for store rows) and
-  [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account).
+- Waits on [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account).
 - Waits on AlAsmaPro V2-33 (open questions: which books, several authors on one book, price per copy).
 - V2-A02, V2-A05, V2-A06, V2-A01, AlAsmaPro V2-33 and AlAsmaPro V2-34 not Done.
 

@@ -32,7 +32,7 @@ manual page check cannot prove. Add the first test project, with tests for the m
 4. Tests written now as fixed examples, turned green by V2-A02/V2-A08:
    - Mapping, one test per row of [§ Mapping](../../../integration.md#mapping-a-store-line-to-an-admin-sale): `Source =
      Store`, `ExternalRef = lineKey`, `SalePrice = unitPrice`, `Quantity`, `SaleDate = deliveredAt`, `BasicExpenses`
-     ([V2-A08 Q5](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md)), `StoreLocation` and `CreatedByName`
+     ([V2-A08 Q5](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md)), `StoreLocation` and `CreatedByName` «المتجر الإلكتروني»
      ([V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md)), `CreatedById = null`, `TotalAmount` from
      the same formula.
    - Several authors on one book and allocated prices (both open in AlAsmaPro V2-33): the admin side receives what the
@@ -52,7 +52,7 @@ manual page check cannot prove. Add the first test project, with tests for the m
 
 - [ ] `dotnet test` on the solution builds and runs the new project; the money-formula tests pass on today's code.
 - [ ] Every row of § Mapping has a test with a fixed example; the several-authors, price-per-copy, `BasicExpenses` and
-      store-row-text examples use Ziad's answers (AlAsmaPro V2-33, V2-A08 Q5, V2-A04 Q1).
+      store-row-text examples use Ziad's answers (AlAsmaPro V2-33, V2-A08 Q5; V2-A04 Q1 «المتجر الإلكتروني»).
 - [ ] The idempotency tests prove: same `lineKey` twice → one row; unmapped → moved once the email matches; failed
       page → no rows, cursor unchanged (green once V2-A08 is Done).
 - [ ] No test needs the network, the production database or a secret.
@@ -64,8 +64,8 @@ manual page check cannot prove. Add the first test project, with tests for the m
 
 - Q1 (the owner adds a test project), Q2, Q3 unanswered; Q4 only for the CI step.
 - Waits on AlAsmaPro V2-33 (open questions: several authors on one book, price per copy) for the mapping examples.
-- Waits on [V2-A08 Q5](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (`BasicExpenses` of a store sale) and
-  [V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md) (text for store rows) for the mapping examples.
+- Waits on [V2-A08 Q5](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (`BasicExpenses` of a store sale) for
+  the mapping examples.
 
 ## Open Questions
 

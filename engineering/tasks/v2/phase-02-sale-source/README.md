@@ -12,8 +12,8 @@ Status: Blocked · 0/3 Done
    الأدمن حسب المصدر.
 
 المتطلب: مفيش Phase قبلها في الكود؛ Ziad يجاوب [V2-A02](V2-A02-sale-source-external-ref.md) Q1 (الموافقة على الـ schema)
-و [V2-A04](V2-A04-source-in-views-reports.md) Q1–Q2
-(نص صفوف المتجر، تقسيم اللوحة).
+و [V2-A04](V2-A04-source-in-views-reports.md) Q2–Q3
+(تقسيم اللوحة، نص صفوف المعرض وعنوان العمود).
 
 بعد Phase 2: الأدمن جاهز يشيل ويعرض صفوف المتجر (لسه فاضية) — جاهزين لـ [Phase 5](../phase-05-store-sync/README.md)
 (المزامنة).
@@ -24,7 +24,7 @@ Status: Blocked · 0/3 Done
   [ترتيب الشغل](../../../integration.md#order-of-work)، مع [Phase 1](../phase-01-test-foundation/README.md).
 - الـ migration إضافي بس؛ تطبيقه على الإنتاج خطوة Ziad ([repo safety](../../../claude-skills/rules/repo-safety.md)).
 - مفيش مهمة توأم في AlAsmaPro للـ Phase دي: الأعمدة في الأدمن بس. `ExternalRef` بياخد `lineKey` من Feed 1 (AlAsmaPro
-  V2-33)، والنص اللي بيتكتب على صف المتجر (V2-A04 Q1) هو اللي V2-A08 بيكتبه في Phase 5.
+  V2-33)، والنص اللي بيتكتب على صف المتجر «المتجر الإلكتروني» (V2-A04 Q1) هو اللي V2-A08 بيكتبه في Phase 5.
 
 ## Tasks
 

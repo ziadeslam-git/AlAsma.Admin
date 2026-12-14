@@ -65,20 +65,21 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
 
 ## Blockers
 
-- Q1 and Q2 unanswered.
+- Q2 and Q3 unanswered.
 - V2-A02 not Done.
 
 ## Open Questions
 
-- Q1: What Arabic text marks a store row? Two parts: (a) the source label in pages and exports: R2 gives «من المتجر»
-  for store rows; what do manual (exhibition) rows show, and what is the column header? (b) the values the sync
-  worker ([V2-A08](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md)) writes on every store row:
-  `StoreLocation` and "created by" (`CreatedByName`); options «المتجر الإلكتروني» / «المتجر» · other. Recommended:
-  «من المتجر» for the store label (R2) and «المتجر الإلكتروني» / «المتجر» for (b); no recommendation for the manual
-  label and the header (Ziad's wording). -> Answer: unanswered (Ziad)
+- Q1: What Arabic text marks a store row: the source label in pages and exports, and the values the sync worker
+  ([V2-A08](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md)) writes in `StoreLocation` and "created by"
+  (`CreatedByName`)? Options «من المتجر» (R2) / «المتجر» / «المتجر الإلكتروني» · other. Recommended: «من المتجر» for
+  the label and «المتجر الإلكتروني» for the two columns. -> Answer: «المتجر الإلكتروني» (Ziad, 2026-12-14), one text
+  for all three: the source label, `StoreLocation` and `CreatedByName`.
 - Q2: Which dashboard numbers are split by source: gross revenue and sales count only, or also the average sale and
   the trend chart? (integration.md row V2-A04) -> Answer: unanswered (Ziad)
 
 ## Bugs
 
 None recorded.
+- Q3: What do manual (exhibition) rows show in the source column, and what is the column header? Split from Q1 on
+  2026-12-14. No recommendation (Ziad's wording). -> Answer: unanswered (Ziad)

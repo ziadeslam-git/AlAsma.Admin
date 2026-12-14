@@ -145,9 +145,9 @@ What the admin writes for each `lineKey` it has not seen before:
 | `Quantity` | `quantity` | |
 | `BasicExpenses` | the answer to [V2-A08 Q5](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md) | |
 | `TotalAmount` | the existing formula in `SaleService` | `max(0, (SalePrice − BasicExpenses) × Quantity)`. |
-| `StoreLocation` | the fixed text from [V2-A04 Q1](tasks/v2/phase-02-sale-source/V2-A04-source-in-views-reports.md) (Recommended «المتجر الإلكتروني») | Exhibitions keep typing their place. |
+| `StoreLocation` | «المتجر الإلكتروني» (Ziad, [V2-A04 Q1](tasks/v2/phase-02-sale-source/V2-A04-source-in-views-reports.md)) | Exhibitions keep typing their place. |
 | `SaleDate` | `deliveredAt` | |
-| `CreatedById` / `CreatedByName` | `null` / «المتجر» ([V2-A04 Q1](tasks/v2/phase-02-sale-source/V2-A04-source-in-views-reports.md)) | No staff member typed it. |
+| `CreatedById` / `CreatedByName` | `null` / «المتجر الإلكتروني» (Ziad, [V2-A04 Q1](tasks/v2/phase-02-sale-source/V2-A04-source-in-views-reports.md)) | No staff member typed it. |
 
 Rules the store applies before a line reaches the feed (store side; each is an open question in AlAsmaPro V2-33):
 - When an order counts: `Delivered` with payment `Approved`, the money has arrived (Ziad, AlAsmaPro V2-33 Q1).

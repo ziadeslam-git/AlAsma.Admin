@@ -25,8 +25,7 @@ Status: Blocked · 0/1 Done
   المتجر في الاختبارات fake `IStoreClient` (الـ interface من V2-A06)؛ مفيش اختبار بينادي الشبكة.
 - الربط مع AlAsmaPro: أمثلة الفلوس (أكتر من مؤلف للكتاب، سعر النسخة) هي نفس أرقام المهمة التوأم AlAsmaPro V2-33، عشان
   الريبوين يختبروا نفس السطور. الأمثلة دي مستنية أسئلة AlAsmaPro V2-33 و
-  [V2-A08 Q5](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) و
-  [V2-A04 Q1](../phase-02-sale-source/V2-A04-source-in-views-reports.md).
+  [V2-A08 Q5](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md).
 
 ## Tasks
 
@@ -38,7 +37,7 @@ Status: Blocked · 0/1 Done
 
 - [ ] `dotnet test` على الـ solution بيبني ويشغّل مشروع الاختبارات؛ اختبارات معادلة الفلوس بتنجح على كود النهارده
 - [ ] كل صف في [§ Mapping](../../../integration.md#mapping-a-store-line-to-an-admin-sale) له اختبار بمثال ثابت، بإجابات
-      Ziad (AlAsmaPro V2-33، V2-A08 Q5، V2-A04 Q1)
+      Ziad (AlAsmaPro V2-33، V2-A08 Q5)
 - [ ] اختبارات الـ idempotency بتثبت: نفس `lineKey` مرتين → صف واحد؛ سطر unmapped بيتنقل بعد الربط؛ صفحة فاشلة → مفيش
       صفوف والـ cursor ما اتغيرش
 - [ ] مفيش اختبار محتاج الشبكة أو قاعدة بيانات الإنتاج أو secret
