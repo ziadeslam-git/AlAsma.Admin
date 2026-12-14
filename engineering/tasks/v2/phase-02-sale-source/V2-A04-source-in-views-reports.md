@@ -41,7 +41,8 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
      phone card pills (`:134`); source filter chips beside the search-field chips (`:20`, `:62-70`).
    - `Views/Shared/_AuthorDashboard.cshtml`: source column in the sales table (`:105`, `:116`) and cards (`:124-136`);
      used by `/Admin/Sale/ByAuthor/{id}` and `/Author/Dashboard`.
-   - `Areas/Admin/Views/Dashboard/Index.cshtml`: the split next to the KPIs (`:66-70`), per Q2.
+   - `Areas/Admin/Views/Dashboard/Index.cshtml`: gross revenue and sales count per source next to the KPIs
+     (`:66-70`) (Q2).
    - `Services/ExportService.cs`: `BuildAllSalesHtml` (`:148`, header `:184`, row `:160-161`) and `BuildAuthorSalesHtml`
      (`:16`, row `:26-27`, header `:109`) get a source column. `Services/PdfExportService.cs`: `BuildAllSalesPdf`
      (`:82-92`) and `BuildAuthorSalesPdf` (`:65-67`) the same.
@@ -59,14 +60,14 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
 - [ ] `/Admin/Sale/ByAuthor/{id}` and `/Author/Dashboard` show the source column; an author sees only his own rows.
 - [ ] All-sales Word and PDF and the per-author Word and PDF have the source column; Arabic joins and reads right to
       left.
-- [ ] `/Admin/Dashboard` shows the split agreed in Q2, and the totals still equal today's totals when added up.
+- [ ] `/Admin/Dashboard` shows gross revenue and sales count per source (Q2); each pair adds up to today's totals; the
+      average sale and the trend chart are unchanged.
 - [ ] `dotnet build AlAsma.Admin/AlAsma.Admin.csproj`: 0 errors, no new warnings.
 - [ ] Manual check of every page above as each role that sees it, phone and laptop width, light and dark, with at
       least one store row inserted by hand in the local database.
 
 ## Blockers
 
-- Q2 unanswered.
 - V2-A02 not Done.
 
 ## Open Questions
@@ -77,11 +78,12 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
   the label and «المتجر الإلكتروني» for the two columns. -> Answer: «المتجر الإلكتروني» (Ziad, 2026-12-14), one text
   for all three: the source label, `StoreLocation` and `CreatedByName`.
 - Q2: Which dashboard numbers are split by source: gross revenue and sales count only, or also the average sale and
-  the trend chart? (integration.md row V2-A04) -> Answer: unanswered (Ziad)
+  the trend chart? (integration.md row V2-A04) Recommended: gross revenue and sales count only. -> Answer: gross revenue
+  and sales count only (Ziad, 2026-12-15); the average sale and the trend chart stay as they are.
+- Q3: What do manual (exhibition) rows show in the source column, and what is the column header? Split from Q1 on
+  2026-12-14. Recommended: «المعرض» for manual rows, «المصدر» for the header. -> Answer: manual rows show «المعرض»
+  and the column header is «المصدر» (Ziad, 2026-12-14).
 
 ## Bugs
 
 None recorded.
-- Q3: What do manual (exhibition) rows show in the source column, and what is the column header? Split from Q1 on
-  2026-12-14. Recommended: «المعرض» for manual rows, «المصدر» for the header. -> Answer: manual rows show «المعرض»
-  and the column header is «المصدر» (Ziad, 2026-12-14).

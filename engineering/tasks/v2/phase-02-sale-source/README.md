@@ -11,9 +11,7 @@ Status: Blocked · 0/3 Done
 3. المصدر في الشاشات والتقارير: عمود وفلتر في المبيعات وتقرير المؤلف ولوحة المؤلف، في تصدير Word و PDF، وتقسيم لوحة
    الأدمن حسب المصدر.
 
-المتطلب: مفيش Phase قبلها في الكود؛ Ziad يجاوب [V2-A02](V2-A02-sale-source-external-ref.md) Q1 (الموافقة على الـ schema)
-و [V2-A04](V2-A04-source-in-views-reports.md) Q2
-(تقسيم اللوحة).
+المتطلب: مفيش Phase قبلها في الكود؛ Ziad يجاوب [V2-A02](V2-A02-sale-source-external-ref.md) Q1 (الموافقة على الـ schema).
 
 بعد Phase 2: الأدمن جاهز يشيل ويعرض صفوف المتجر (لسه فاضية) — جاهزين لـ [Phase 5](../phase-05-store-sync/README.md)
 (المزامنة).
@@ -44,6 +42,6 @@ Status: Blocked · 0/3 Done
 - [ ] الـ bulk edit بيغيّر الصفوف اليدوية بس، والرسالة بتعدّها هي بس
 - [ ] المصدر ظاهر في `/Admin/Sale` و `/Admin/Sale/ByAuthor/{id}` و `/Author/Dashboard` وفي تصدير Word و PDF؛ الفلتر
       بيغيّر الكروت والعدد والـ paging بيحافظ عليه
-- [ ] `/Admin/Dashboard` بيعرض التقسيم المتفق عليه في V2-A04 Q2، والمجاميع مع بعض = مجاميع النهارده
+- [ ] `/Admin/Dashboard` بيعرض الإيراد وعدد المبيعات لكل مصدر (V2-A04 Q2)، والاتنين مع بعض = مجاميع النهارده
 - [ ] `dotnet build AlAsma.Admin/AlAsma.Admin.csproj`: 0 errors، مفيش warnings جديدة؛ فحص يدوي لكل صفحة بكل role، موبايل
       ولابتوب، light و dark
