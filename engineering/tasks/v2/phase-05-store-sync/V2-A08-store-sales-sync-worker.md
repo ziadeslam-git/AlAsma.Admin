@@ -19,7 +19,7 @@ cursor.
 - [integration.md § Contract, Feed 1](../../../integration.md#feed-1--delivered-sales),
   [§ Mapping](../../../integration.md#mapping-a-store-line-to-an-admin-sale) and
   [§ Changes in this repo](../../../integration.md#changes-in-this-repo), row V2-A08 and the new tables.
-- Waits on Q1–Q7 below, [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account) and AlAsmaPro V2-33 (open
+- Waits on Q1, Q2 and Q4–Q7 below, [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account) and AlAsmaPro V2-33 (open
   questions: which books, several authors, price per copy), all unanswered.
 
 ## How
@@ -101,7 +101,7 @@ AlAsmaPro V2-34 (Feed 2, whose `email` is the matching key). The money rules (se
 
 ## Blockers
 
-- Q1–Q7 unanswered.
+- Q1, Q2 and Q4–Q7 unanswered (Q3 answered).
 - Waits on [V2-A07 Q2](V2-A07-store-authors-email-match.md) (a store author with no store account).
 - Waits on AlAsmaPro V2-33 (open questions: which books, several authors on one book, price per copy).
 - V2-A02, V2-A05, V2-A06, V2-A01, AlAsmaPro V2-33 and AlAsmaPro V2-34 not Done.
@@ -115,7 +115,8 @@ AlAsmaPro V2-34 (Feed 2, whose `email` is the matching key). The money rules (se
 - Q3: A line whose email matches an admin account that is soft-deleted: unmapped, or a sale on the deleted account (as
   staff sales keep their author today)? Options: unmapped · sale on the deleted account. Recommended: unmapped, so a
   deleted account gets no new sales (follows [V2-A05 Q2](../phase-03-author-link/V2-A05-author-email-column.md)). ->
-  Answer: unanswered (Ziad)
+  Answer: unmapped (Ziad, 2026-12-15, through V2-A05 Q2 «الإيميل يفضل محجوز», whose choice said the person's store
+  sales stay unmapped).
 - Q4: Does production run one instance of the app? Two instances would run the worker twice; the unique `ExternalRef`
   stops duplicate rows but not double calls. -> Answer: unanswered (Ziad)
 - Q5: What is the `BasicExpenses` of a store sale? Options: 0 · a per-author default kept in the admin · typed later by

@@ -31,7 +31,7 @@ by it (V2-A07, V2-A08). Nothing creates an admin account automatically.
    Q3. The `[NotMapped]` fields (`:36`, `:49`) do not change.
 2. DbContext / migration: in the Author block of `AlAsma.Admin/Data/AppDbContext.cs:25-31` add a unique filtered index
    `HasIndex(a => a.Email).IsUnique().HasFilter("[Email] IS NOT NULL")`. Like `IX_Authors_Code`, the index covers
-   soft-deleted rows (query filter `:30`), see Q2.
+   soft-deleted rows (query filter `:30`), so a deleted account keeps its email (Q2).
    - The owner approves this schema change before any code (conventions § Data). Q3.
    - One migration in `AlAsma.Admin/Data/Migrations/`, additive only: `Authors.Email` nvarchar(256) NULL and one index.
      No row changes.
@@ -77,7 +77,7 @@ by it (V2-A07, V2-A08). Nothing creates an admin account automatically.
 
 ## Blockers
 
-- Q2 and Q3 unanswered.
+- Q3 unanswered.
 
 ## Open Questions
 
@@ -89,7 +89,9 @@ by it (V2-A07, V2-A08). Nothing creates an admin account automatically.
   `Code`), so no new account can take that email and the person's store sales stay unmapped (as
   [V2-A08 Q3](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) recommends). Or is the email cleared on soft
   delete, so a new account can take it? Options: keep the email · clear it on soft delete. No recommendation: it decides
-  whether a removed person can come back with a new account, which is Ziad's call. -> Answer: unanswered (Ziad)
+  whether a removed person can come back with a new account, which is Ziad's call. -> Answer: keep the email (Ziad,
+  2026-12-15: «الإيميل يفضل محجوز»). A soft-deleted account keeps its email, no new account can take it, and that
+  person's store sales stay unmapped.
 - Q3: Do you approve adding `Authors.Email` (nvarchar(256), null, unique when set) in one additive migration? (schema
   approval, conventions § Data) -> Answer: unanswered (Ziad)
 

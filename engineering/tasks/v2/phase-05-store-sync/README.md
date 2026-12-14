@@ -15,7 +15,7 @@ Status: Blocked · 0/3 Done
 3. صفحة SuperAdmin لحالة المزامنة: آخر تشغيل، آخر نجاح، آخر خطأ، السطور المستنية، و"شغّل دلوقتي".
 
 المتطلب: Phase 1 و 2 و 3 و 4 Done، والمهام التوأم AlAsmaPro V2-33 و V2-34 Done؛ Ziad يجاوب
-[V2-A07](V2-A07-store-authors-email-match.md) Q2 و [V2-A08](V2-A08-store-sales-sync-worker.md) Q1–Q7 وأسئلة AlAsmaPro
+[V2-A07](V2-A07-store-authors-email-match.md) Q2 و [V2-A08](V2-A08-store-sales-sync-worker.md) Q1، Q2، Q4–Q7 وأسئلة AlAsmaPro
 V2-33 و AlAsmaPro V2-34 Q1.
 
 بعد Phase 5: المبيعات بتمشي من المتجر للأدمن. بعد تشغيل واحد على نسخة من بيانات الإنتاج، Ziad بيطبّق الـ migrations

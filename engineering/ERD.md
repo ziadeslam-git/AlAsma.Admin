@@ -179,7 +179,7 @@ New indexes:
 | Name (proposed) | On | Kind |
 | --- | --- | --- |
 | unique filtered index | `Sales.ExternalRef` | Unique where `ExternalRef IS NOT NULL` |
-| unique filtered index | `Authors.Email` | Unique where `Email IS NOT NULL` (covers soft-deleted rows, as `IX_Authors_Code` does; V2-A05 Q2) |
+| unique filtered index | `Authors.Email` | Unique where `Email IS NOT NULL` (covers soft-deleted rows, as `IX_Authors_Code` does; Ziad, V2-A05 Q2: a deleted account keeps its email) |
 | unique index | `StoreSyncUnmapped.LineKey` | Unique |
 
 ```mermaid
