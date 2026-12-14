@@ -164,8 +164,7 @@ New columns:
 | --- | --- | --- | --- | --- | --- | --- |
 | `Sales` | `Source` | tinyint (enum `SaleSource`: Manual = 1, Store = 2) | no | 1 | Every existing row becomes Manual; Store only from the sync worker | [V2-A02](tasks/v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) |
 | `Sales` | `ExternalRef` | nvarchar(100) | yes | | The store feed's `lineKey`; unique filtered index when not null | [V2-A02](tasks/v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) |
-| `Authors` | `StoreAuthorId` | int | yes | | The store's `Catalog.Author.Id`; unique filtered index when not null; the only link between the two systems | [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-store-link-column.md) |
-| `Authors` | `Email` | nvarchar (length set with V2-A05 Q1) | yes | | Only if V2-A05 Q1 allows the admin to keep the store email | [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-store-link-column.md) |
+| `Authors` | `Email` | nvarchar(256) | yes | | Typed by hand by SuperAdmin, the same email the person uses on the store; trimmed and stored in lower case; unique filtered index when not null; the only link between the two systems (V2-A05 Q1 answered) | [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-email-column.md) |
 
 New tables ([V2-A08](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md)); both on `BaseEntity` (`Id`,
 `CreatedAt`, `UpdatedAt`):
@@ -173,22 +172,21 @@ New tables ([V2-A08](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker
 | Table | Columns | Notes |
 | --- | --- | --- |
 | `StoreSyncStates` | `Feed`, `Cursor`, `LastRunAt`, `LastSuccessAt`, `LastError` | One row per feed; the cursor is opaque (the store encodes it); lengths of `Feed` and `Cursor` open (V2-A08 Q2) |
-| `StoreSyncUnmapped` | `LineKey` (unique), `StoreAuthorId`, `AuthorName`, `BookTitle`, `Quantity`, `UnitPrice`, `SaleDate`, `FirstSeenAt` | Store lines whose author is not linked yet; moved into `Sales` on the next run after SuperAdmin links the author |
+| `StoreSyncUnmapped` | `LineKey` (unique), `CatalogAuthorId`, `AuthorName`, `BookTitle`, `Quantity`, `UnitPrice`, `SaleDate`, `FirstSeenAt` | Store lines with no admin account that has the same email yet; moved into `Sales` on the next run after SuperAdmin creates that account by hand |
 
 New indexes:
 
 | Name (proposed) | On | Kind |
 | --- | --- | --- |
 | unique filtered index | `Sales.ExternalRef` | Unique where `ExternalRef IS NOT NULL` |
-| unique filtered index | `Authors.StoreAuthorId` | Unique where `StoreAuthorId IS NOT NULL` (covers soft-deleted rows, as `IX_Authors_Code` does) |
+| unique filtered index | `Authors.Email` | Unique where `Email IS NOT NULL` (covers soft-deleted rows, as `IX_Authors_Code` does; V2-A05 Q2) |
 | unique index | `StoreSyncUnmapped.LineKey` | Unique |
 
 ```mermaid
 erDiagram
     Authors ||--o{ Sales : "AuthorId (nullable)"
     Authors {
-        int StoreAuthorId "PROPOSED, null, unique when set"
-        nvarchar Email "PROPOSED, only if V2-A05 Q1 allows"
+        nvarchar256 Email "PROPOSED, null, unique when set"
     }
     Sales {
         tinyint Source "PROPOSED, default 1 Manual, 2 Store"
@@ -205,7 +203,7 @@ erDiagram
     StoreSyncUnmapped {
         int Id PK
         nvarchar100 LineKey UK
-        int StoreAuthorId
+        int CatalogAuthorId
         nvarchar AuthorName
         nvarchar200 BookTitle
         int Quantity
@@ -215,8 +213,8 @@ erDiagram
     }
 ```
 
-`StoreSyncUnmapped.StoreAuthorId` points to the store, not to `Authors.Id`: no foreign key. The mermaid types
-without a length follow the [Contract](integration.md#contract) field types and are set in the task.
+`StoreSyncUnmapped.CatalogAuthorId` holds the store's `Catalog.Author.Id`, not `Authors.Id`: no foreign key. The
+mermaid types without a length follow the [Contract](integration.md#contract) field types and are set in the task.
 
 ## Differences from the Notion ERD page
 

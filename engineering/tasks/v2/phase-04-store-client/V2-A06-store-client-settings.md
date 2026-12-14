@@ -12,12 +12,13 @@ Add the `StoreIntegration` settings section, a typed `HttpClient` behind `IStore
 
 - R1 «المبيعات اللي تحصل على المتجر وكده تتسجل في الاسم ادمن …» and R4 (store authors in the admin): both need the
   admin to read from the store.
-- [integration.md § Target picture](../../../integration.md#target-picture) (recommended: the admin pulls, Q1) and
+- [integration.md § Target picture](../../../integration.md#target-picture) (the admin pulls, Q1) and
   [§ Changes in this repo](../../../integration.md#changes-in-this-repo), row V2-A06.
 - [Integration contract rule](../../../claude-skills/rules/integration-contract.md): no controller talks to the store;
   the key is never logged and never in Git.
-- Waits on Q1 below (transport) and [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (sync timing),
-  unanswered; needs AlAsmaPro V2-32 (the `IntegrationKey` scheme) to be callable.
+- Q1 below (transport) is answered: the admin pulls. Waits on Q2 below and on
+  [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (sync timing), unanswered; needs AlAsmaPro
+  V2-32 (the `IntegrationKey` scheme) to be callable.
 
 ## How
 
@@ -64,7 +65,7 @@ tested against Feed 1 and Feed 2 once V2-33 and V2-34 exist; until then against 
 
 ## Blockers
 
-- Q1 and Q2 unanswered.
+- Q2 unanswered.
 - Waits on [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (sync timing and history).
 - AlAsmaPro V2-32 not Done.
 
@@ -74,7 +75,13 @@ tested against Feed 1 and Feed 2 once V2-33 and V2-34 exist; until then against 
   store endpoints, a hosted worker here, the cursor kept here) · B the store pushes to the admin (outbox and sender on
   the store, the admin's first public API) · C shared database or cross-database queries. Recommended: A, fewest
   moving parts and nothing lost when either side is down
-  ([integration.md § Target picture](../../../integration.md#target-picture)). -> Answer: unanswered (Ziad)
+  ([integration.md § Target picture](../../../integration.md#target-picture)). -> Answer: A stays, the admin pulls
+  read-only feeds with the integration key (2026-12-14). Ziad's words on this question were about which people reach
+  the admin, not about the transport: 16:57 «احنا عندنا في أدمن احنا معينين أدمن في الاسم أدمن والاسم برو … فأنا عايز
+  اللي يكون عنده إيميل هنا الإيميل يتكريت هنا برضو … يعني الناس اللي متعينين ادمن في المتجر يظهروا في الاسم ادمن.
+  الناس المؤلفين هكذا الامر», and 18:23, asked whether those admin accounts are made automatically from the store or
+  by hand with the same email: «أعمله باليد بنفس الإيميل». So accounts stay made by hand by SuperAdmin with the store
+  email (V2-A05, R9), and the way data crosses stays A, a technical choice he did not reopen.
 - Q2: Is the health check exposed as its own endpoint (which path, and who may call it) or shown only on the SuperAdmin
   sync page (V2-A09)? -> Answer: unanswered (Ziad)
 

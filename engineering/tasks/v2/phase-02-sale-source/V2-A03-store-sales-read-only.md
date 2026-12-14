@@ -4,7 +4,7 @@ Status: Blocked   Depends on: V2-A02
 ## What
 
 Once store rows exist (`Source = Store`), staff could edit or delete them, and the SuperAdmin bulk edit of expenses
-would change them too. A hard-deleted store row would come back on the next sync. Recommended (Q1): store rows are
+would change them too. A hard-deleted store row would come back on the next sync. Ziad chose (Q1): store rows are
 read-only in the admin: no Edit, no Delete, skipped by `BulkEditExpenses`; corrections happen in the store.
 
 ## Why
@@ -15,7 +15,6 @@ read-only in the admin: no Edit, no Delete, skipped by `BulkEditExpenses`; corre
   [§ Risks](../../../integration.md#risks) (a hard delete would let the row come back).
 - [Integration contract rule](../../../claude-skills/rules/integration-contract.md): store rows are written only by the
   sync worker.
-- Waits on Q1 below (read-only or editable), unanswered.
 
 ## How
 
@@ -52,7 +51,6 @@ read-only in the admin: no Edit, no Delete, skipped by `BulkEditExpenses`; corre
 
 ## Blockers
 
-- Q1 unanswered.
 - V2-A02 not Done.
 
 ## Open Questions

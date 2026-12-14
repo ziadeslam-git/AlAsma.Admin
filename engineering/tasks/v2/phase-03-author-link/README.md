@@ -4,37 +4,41 @@ Status: Blocked · 0/1 Done
 
 ## Goal
 
-مؤلف الأدمن يقدر يتربط بمؤلف المتجر:
+حساب الأدمن يبقى ليه نفس إيميل الشخص على المتجر:
 
-1. `Author.StoreAuthorId` (nullable، unique لما يتحط) — الربط الوحيد بين النظامين؛ المتجر ما بيشيلش id الأدمن.
-2. `Author.Email` بس لو Ziad سمح ([V2-A05](V2-A05-author-store-link-column.md) Q1).
+1. `Author.Email` (nullable، unique لما يتحط، من غير فرق بين الحروف الكبيرة والصغيرة) — الربط الوحيد بين النظامين؛
+   المتجر ما بيشيلش أي id من الأدمن.
+2. SuperAdmin بيكتب الإيميل بإيده في فورم الإنشاء والتعديل الموجودين، لحسابات Admin و Author، وهو نفس الإيميل اللي الشخص
+   مسجل بيه على المتجر (R9؛ Ziad 18:23: «أعمله باليد بنفس الإيميل»).
 
-المتطلب: مفيش Phase قبلها في الكود؛ Ziad يجاوب V2-A05 Q1–Q3 (الإيميل، المؤلف المحذوف، الموافقة على الـ schema) و
-[V2-A07 Q1](../phase-05-store-sync/V2-A07-store-authors-link-page.md) (إزاي مؤلف المتجر يدخل الأدمن).
+المتطلب: مفيش Phase قبلها في الكود؛ V2-A05 Q1 اتجاوب (الأدمن بيشيل الإيميل)، و Ziad يجاوب
+[V2-A05](V2-A05-author-email-column.md) Q2–Q3 (إيميل الحساب المحذوف، الموافقة على الـ schema).
 
-بعد Phase 3: العمود موجود (لسه فاضي) — جاهزين لصفحة ربط مؤلفي المتجر في [Phase 5](../phase-05-store-sync/README.md).
+بعد Phase 3: الإيميل بيتكتب في الحسابات — جاهزين لصفحة مؤلفي المتجر بالإيميل في
+[Phase 5](../phase-05-store-sync/README.md).
 
 ## How this phase runs
 
 - مهمة واحدة: V2-A05. أول step 4 في [ترتيب الشغل](../../../integration.md#order-of-work): V2-A05 → V2-A06
   ([Phase 4](../phase-04-store-client/README.md)) → V2-A07.
-- المهمة دي بتضيف العمود والـ index بس؛ الصفحة اللي بتكتب العمود هي V2-A07. Login الأدمن ما بيتغيرش (Code + password)،
-  والحسابات لسه بتتعمل بالإيد («احنا اللي بنعمل الحسابات بايدينا»).
-- الربط مع AlAsmaPro: القيمة هي `storeAuthorId` من Feed 2 (AlAsmaPro V2-34). تسجيل الدخول بالجيميل على المتجر (AlAsmaPro
-  V2-35، alasma-web V2-F35) ما بيغيرش حاجة هنا: الأدمن بيربط بـ `StoreAuthorId`.
+- المهمة دي بتضيف العمود والـ index وخانة الإيميل في الفورم الموجود. Login الأدمن ما بيتغيرش (Code + password)،
+  والحسابات لسه بتتعمل بالإيد («احنا اللي بنعمل الحسابات بايدينا»)؛ مفيش حاجة بتعمل حساب لوحدها.
+- الربط مع AlAsmaPro: Feed 2 (AlAsmaPro V2-34) بيبعت `email` بتاع حساب المؤلف على المتجر دايماً، والأدمن بيطابقه مع
+  `Author.Email`. التسجيل بالجيميل على المتجر موجود أصلاً (تسجيل بالإيميل وكلمة السر وتأكيد الإيميل)، فمفيش Google
+  sign-in يتبني (AlAsmaPro V2-35 و alasma-web V2-F35 بقوا Dropped).
 
 ## Tasks
 
-| ID                                           | Task                                                          | Depends on | Status  |
-| -------------------------------------------- | ------------------------------------------------------------- | ---------- | ------- |
-| [V2-A05](V2-A05-author-store-link-column.md) | ربط المؤلف بالمتجر (`Author.StoreAuthorId`, optional `Email`) | —          | Blocked |
+| ID                                      | Task                                            | Depends on | Status  |
+| --------------------------------------- | ----------------------------------------------- | ---------- | ------- |
+| [V2-A05](V2-A05-author-email-column.md) | إيميل الحساب (`Author.Email`، نفس إيميل المتجر) | —          | Blocked |
 
 ## Phase acceptance
 
-- [ ] `Author.StoreAuthorId` (و `Email` بس لو V2-A05 Q1 = yes) موجود؛ `dotnet ef migrations has-pending-model-changes`
-      مفيش تغييرات
-- [ ] الـ migration بيضيف العمود والـ unique filtered index بس؛ كل المؤلفين القدام `StoreAuthorId = NULL`
-- [ ] مؤلفين بنفس `StoreAuthorId` غير null ما ينفعش يتحفظوا؛ كتير بـ NULL ينفع
+- [ ] `Author.Email` موجود؛ `dotnet ef migrations has-pending-model-changes` مفيش تغييرات
+- [ ] الـ migration بيضيف العمود والـ unique filtered index بس؛ كل الحسابات القديمة `Email = NULL`
+- [ ] SuperAdmin بيكتب الإيميل في فورم إنشاء وتعديل المؤلف والأدمن؛ نفس الإيميل (بأي حروف) على حسابين مرفوض برسالة عربي؛
+      حسابات كتير من غير إيميل ينفع
 - [ ] `Data/schema.sql` و [ERD](../../../ERD.md) متحدّثين؛ migration الإنتاج مكتوب كخطوة Ziad
 - [ ] login و `/Admin/Author` والإنشاء والتعديل و `/SuperAdmin/AdminManagement` شغالين زي الأول (SuperAdmin، Admin،
       Author؛ موبايل ولابتوب؛ light و dark)

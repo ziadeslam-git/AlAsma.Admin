@@ -37,8 +37,10 @@ manual page check cannot prove. Add the first test project, with tests for the m
      the same formula.
    - Several authors on one book and allocated prices (both open in AlAsmaPro V2-33): the admin side receives what the
      feed sends; examples with the numbers from the twin task AlAsmaPro V2-33 so both repos test the same lines.
-   - Idempotency: the same `lineKey` in two runs gives one row; a line of an unlinked author goes to
-     `StoreSyncUnmapped` and moves to `Sales` once linked; a failing page leaves no rows and the cursor unchanged.
+   - Matching by email: a line goes to the admin account whose `Email` equals its store author's email from Feed 2,
+     without letter case; no such account → `StoreSyncUnmapped`.
+   - Idempotency: the same `lineKey` in two runs gives one row; an unmapped line moves to `Sales` once an admin account
+     with that email exists; a failing page leaves no rows and the cursor unchanged.
    - The store is a fake `IStoreClient` (V2-A06 interface); no test calls the network.
 5. CI: a test step in `.github/workflows/build.yml` only if the owner says so (Q4); this repo's docs never change
    `.github/` on their own.
@@ -51,8 +53,8 @@ manual page check cannot prove. Add the first test project, with tests for the m
 - [ ] `dotnet test` on the solution builds and runs the new project; the money-formula tests pass on today's code.
 - [ ] Every row of § Mapping has a test with a fixed example; the several-authors, price-per-copy, `BasicExpenses` and
       store-row-text examples use Ziad's answers (AlAsmaPro V2-33, V2-A08 Q5, V2-A04 Q1).
-- [ ] The idempotency tests prove: same `lineKey` twice → one row; unmapped → moved after link; failed page → no rows,
-      cursor unchanged (green once V2-A08 is Done).
+- [ ] The idempotency tests prove: same `lineKey` twice → one row; unmapped → moved once the email matches; failed
+      page → no rows, cursor unchanged (green once V2-A08 is Done).
 - [ ] No test needs the network, the production database or a secret.
 - [ ] `dotnet build AlAsma.Admin/AlAsma.Admin.csproj`: 0 errors, no new warnings; the vulnerable-package check is clean
       for both projects.

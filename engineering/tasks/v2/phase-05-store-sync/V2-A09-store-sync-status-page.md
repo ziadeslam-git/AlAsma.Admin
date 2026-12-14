@@ -4,8 +4,8 @@ Status: Blocked   Depends on: V2-A08
 ## What
 
 Once the worker runs (V2-A08) nobody can see whether it works: when it last ran, whether it failed, and which store
-lines wait for an author link. Add a SuperAdmin page with the last run, last success and last error per feed, the
-unmapped lines, the health check, and a "run now" button.
+lines wait for an admin account with the same email. Add a SuperAdmin page with the last run, last success and last
+error per feed, the unmapped lines, the health check, and a "run now" button.
 
 ## Why
 
@@ -13,8 +13,8 @@ unmapped lines, the health check, and a "run now" button.
   arrived) and R7 «… طالما احنا شغالين على الام في سي».
 - [integration.md § Changes in this repo](../../../integration.md#changes-in-this-repo), row V2-A09;
   [§ Risks](../../../integration.md#risks) (unmapped authors visible on the status page).
-- Waits on [V2-A06 Q1](../phase-04-store-client/V2-A06-store-client-settings.md) (the page exists only for the pull
-  worker) and [V2-A08 Q6](V2-A08-store-sales-sync-worker.md) (timing shown), unanswered.
+- Waits on [V2-A08 Q6](V2-A08-store-sales-sync-worker.md) (timing shown), unanswered. The page exists for the pull
+  worker; the transport is answered in [V2-A06 Q1](../phase-04-store-client/V2-A06-store-client-settings.md).
 
 ## How
 
@@ -32,8 +32,9 @@ unmapped lines, the health check, and a "run now" button.
 7. Razor view: `Areas/SuperAdmin/Views/StoreSync/Index.cshtml` with KPI cards (`Views/Shared/_Kpi.cshtml`), the
    unmapped table with pager (`_Pagination`), empty state (`_EmptyState`), dates through `Format`
    (`UI/Components.cs:59-70`). `LastError` shows the status code and time only, never a key or a response body. Nav
-   item in the SuperAdmin list of `UI/Navigation.cs:21-29`; each unmapped line points to the V2-A07 page to link its
-   author.
+   item in the SuperAdmin list of `UI/Navigation.cs:21-29`; each unmapped line points to the V2-A07 page, where
+   SuperAdmin sees whether an admin account with the store author's email exists (the page links nothing; a missing
+   account is made by hand in the existing form).
 
 ## Acceptance Criteria
 
@@ -49,8 +50,7 @@ unmapped lines, the health check, and a "run now" button.
 
 ## Blockers
 
-- Waits on [V2-A06 Q1](../phase-04-store-client/V2-A06-store-client-settings.md) (transport) and
-  [V2-A08 Q6](V2-A08-store-sales-sync-worker.md) (sync timing and history).
+- Waits on [V2-A08 Q6](V2-A08-store-sales-sync-worker.md) (sync timing and history).
 - V2-A08 not Done.
 
 ## Open Questions

@@ -164,9 +164,9 @@ change to the link.
 | [v2](tasks/v2/README.md) | The store link with AlAsmaPro (`V2-A01`–`V2-A10`, six phases, no weeks), from [integration.md](integration.md) |
 | [v2/phase-01-test-foundation](tasks/v2/phase-01-test-foundation/README.md) | V2 Phase 1 — first test project |
 | [v2/phase-02-sale-source](tasks/v2/phase-02-sale-source/README.md) | V2 Phase 2 — `Sale.Source` + `ExternalRef`, read-only store rows, source in views and reports |
-| [v2/phase-03-author-link](tasks/v2/phase-03-author-link/README.md) | V2 Phase 3 — `Author.StoreAuthorId` |
+| [v2/phase-03-author-link](tasks/v2/phase-03-author-link/README.md) | V2 Phase 3 — `Author.Email`, the same email as the store account |
 | [v2/phase-04-store-client](tasks/v2/phase-04-store-client/README.md) | V2 Phase 4 — store client, settings, health check |
-| [v2/phase-05-store-sync](tasks/v2/phase-05-store-sync/README.md) | V2 Phase 5 — store authors link page, sales sync worker, sync status page |
+| [v2/phase-05-store-sync](tasks/v2/phase-05-store-sync/README.md) | V2 Phase 5 — store authors matched by email, sales sync worker, sync status page |
 | [v2/phase-06-egypt-time](tasks/v2/phase-06-egypt-time/README.md) | V2 Phase 6 — dates shown in Egypt time |
 
 ## `claude-skills/`

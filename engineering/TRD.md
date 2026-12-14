@@ -122,10 +122,10 @@ Status: Proposed (2026-12-14); nothing is built and nothing here is a decision u
 in the tasks ([integration.md § Open questions](integration.md#open-questions)). Architecture and contract:
 [integration.md](integration.md); tasks: [tasks/v2](tasks/v2/README.md).
 
-- Pull model (recommended, [V2-A06 Q1](tasks/v2/phase-04-store-client/V2-A06-store-client-settings.md)): the admin calls
-  two read-only store endpoints (Feed 1 delivered sales, Feed 2 store authors, [Contract](integration.md#contract)); the
-  store never calls the admin, and the admin gets no public API. The two databases stay separate: no connection to the
-  store database, no cross-database query.
+- Pull model ([V2-A06 Q1](tasks/v2/phase-04-store-client/V2-A06-store-client-settings.md), answered 2026-12-14): the
+  admin calls two read-only store endpoints (Feed 1 delivered sales, Feed 2 store authors,
+  [Contract](integration.md#contract)); the store never calls the admin, and the admin gets no public API. The two
+  databases stay separate: no connection to the store database, no cross-database query.
 - Typed `HttpClient` behind `IStoreClient` (`Services/StoreIntegration/`), registered in `Program.cs`; header
   `X-Integration-Key`; HTTPS only ([V2-A06](tasks/v2/phase-04-store-client/V2-A06-store-client-settings.md)).
 - Hosted worker (`BackgroundService`) that runs every `IntervalMinutes` in its own DI scope, one run at a time, and
@@ -141,6 +141,10 @@ in the tasks ([integration.md § Open questions](integration.md#open-questions))
 - One transaction per page: the page's rows and the new cursor are saved in one `SaveChangesAsync`, so a failed page
   leaves no rows and the cursor unchanged.
 - `TotalAmount` of a store row comes from the same `SaleService.CalculateTotal`; no second copy of the formula.
+- Matching by email: a store line goes to the admin account whose `Author.Email` equals the account email Feed 2 gives
+  for the line's author, compared without letter case (emails are stored trimmed and in lower case, unique when set);
+  no match → `StoreSyncUnmapped` ([V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-email-column.md),
+  [V2-A08](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md)). Nothing in the link writes `Authors`.
 - Health check (`AddHealthChecks`) that reports whether the store answers with the key; where it is shown is an open
   question in V2-A06.
 - Store rows (`Sale.Source = Store`) are read-only if V2-A03 Q1 is answered as recommended
@@ -164,9 +168,9 @@ in the tasks ([integration.md § Open questions](integration.md#open-questions))
 | Word as HTML, PDF with QuestPDF | Arabic RTL reports without Office on the server | `Services/` |
 | Secrets outside `appsettings.json` | Connection string and seed credentials must not be in Git | `4dcb1d6`, `e587e92` |
 | Plain CSS tokens instead of Bootstrap/Tailwind | Al-Asma Pro brand applied in Oct 2026 | `010ccf7` |
-| Proposed (V2-A06 Q1): the admin pulls from the store (typed `HttpClient` + hosted worker) | Fewest moving parts; nothing is lost when either side is down; the admin stays without a public API | [integration.md](integration.md#target-picture), V2-A06, V2-A08 |
+| Answered (V2-A06 Q1, 2026-12-14): the admin pulls from the store (typed `HttpClient` + hosted worker) | Fewest moving parts; nothing is lost when either side is down; the admin stays without a public API | [integration.md](integration.md#target-picture), V2-A06, V2-A08 |
 | Proposed (V2-A03 Q1): store sales read-only in the admin | A deleted store row would come back on the next sync; corrections happen in the store | [V2-A03](tasks/v2/phase-02-sale-source/V2-A03-store-sales-read-only.md) |
-| Proposed (V2-A07 Q1, V2-A05 Q1): authors linked by `Author.StoreAuthorId` only, admin logins still made by hand | Two separate logins; no personal data copied unless V2-A05 Q1 allows it | [integration.md](integration.md#authors-and-identity), V2-A05, V2-A07 |
+| Answered (V2-A07 Q1, V2-A05 Q1, 2026-12-14): every admin account made by hand by SuperAdmin with the same email as on the store; the email is the only link | Ziad: «أعمله باليد بنفس الإيميل»; two separate logins, no single sign-on, no Google sign-in; the email is typed, never copied by a job | [integration.md](integration.md#authors-and-identity), V2-A05, V2-A07, V2-A08 |
 | Proposed (V2-A08 Q6): sync every `IntervalMinutes` (recommended 15) | Store sales show up within minutes, from the store's first delivered order | [V2-A08](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md), V2-A06 |
 
 ## Known technical debt

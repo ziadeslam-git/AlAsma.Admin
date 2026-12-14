@@ -11,8 +11,8 @@ Status: Blocked · 0/1 Done
 2. `IStoreClient` كـ typed `HttpClient` بينادي Feed 1 و Feed 2 بالـ header `X-Integration-Key`، HTTPS بس.
 3. health check بيقول المتجر بيرد بالمفتاح ولا لأ.
 
-المتطلب: المهمة التوأم AlAsmaPro V2-32 (الـ `IntegrationKey` scheme) Done؛ Ziad يجاوب
-[V2-A06](V2-A06-store-client-settings.md) Q1 (طريقة النقل) و Q2 (مكان الـ health check) و
+المتطلب: المهمة التوأم AlAsmaPro V2-32 (الـ `IntegrationKey` scheme) Done؛ [V2-A06](V2-A06-store-client-settings.md) Q1
+(طريقة النقل) اتجاوب: الأدمن بيسحب؛ Ziad يجاوب V2-A06 Q2 (مكان الـ health check) و
 [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (التوقيت).
 
 بعد Phase 4: الأدمن بيقرا الـ feeds من غير ما يكتب حاجة — جاهزين لـ [Phase 5](../phase-05-store-sync/README.md).

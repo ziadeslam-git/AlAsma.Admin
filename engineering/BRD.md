@@ -24,10 +24,13 @@ Notion pages and the code disagree, the code is today's truth and the difference
 
 All three are rows of the same `Authors` table, told apart by `Role`; login is Code + Password for everyone.
 
-Store authors (authors with an account on the online store) are linked to their admin `Author` row by
-`StoreAuthorId` (Proposed, [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-store-link-column.md) /
-[V2-A07](tasks/v2/phase-05-store-sync/V2-A07-store-authors-link-page.md)); their admin login stays Code + Password, made
-by hand by SuperAdmin.
+Store admins and store authors (people with an account on the online store) get their admin account the same way:
+SuperAdmin creates it by hand and types in it the same email the person uses on the store (`Author.Email`, Proposed,
+[V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-email-column.md); R9). The email is the only link to the store:
+store sales reach the account with that email
+([V2-A07](tasks/v2/phase-05-store-sync/V2-A07-store-authors-email-match.md),
+[V2-A08](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md)). Nothing creates an admin account
+automatically, and the admin login stays Code + Password.
 
 | Action | SuperAdmin | Admin | Author |
 | --- | --- | --- | --- |
@@ -226,13 +229,19 @@ Requirements, from Ziad's request (2026-12-14), in his words:
 | R6 | The backend gets new columns (the source of a sale). | «والباك اند ان في خانات هتبقى زيادة» |
 | R7 | The admin's views (MVC) change to show the new data. | «من ناحية الفرونت اند او من ناحية الفيو بقى، طالما احنا شغالين على الام في سي» |
 | R8 | Tasks live in the admin; the store side goes to V2 of AlAsmaPro and alasma-web. | «هتبقى موجودة في الاسماء ادمن … وهنضيف برضو التاسكات ديت لفيرجن 2 في الاسماء برو … والاسماء ويب» |
+| R9 | Store admins and authors appear in the admin because SuperAdmin creates their admin accounts by hand, with the same email they use on the store. | 16:57 «احنا عندنا في أدمن احنا معينين أدمن في الاسم أدمن والاسم برو … فأنا عايز اللي يكون عنده إيميل هنا الإيميل يتكريت هنا برضو … يعني الناس اللي متعينين ادمن في المتجر يظهروا في الاسم ادمن. الناس المؤلفين هكذا الامر»؛ 17:50 «ان الادمن اللي هو بيشتغل على السيستم بتاع الاسم ادمن، هو احنا اللي بنكريته واحنا اللي بنكريت المؤلفين … اما على المتجر انت فيك اصلا تكريت بالجيميل، وانا اديك رول ان انت تبقى ادمن … او اسيبك ككاستمر عادي» |
 
 - Answered by this request (2026-12-14): the earlier open owner question "internal and online sales in the same
   reports" ([Future direction](#future-direction), owner decisions needed first) is answered by Ziad's request: store
   sales go to the same Sales records, marked by their source (R1, R2).
-- Everything else is open: how data crosses, when an order counts, which books, several authors, price per copy,
-  `BasicExpenses`, how authors come in, email, Gmail sign-in, read-only store rows, texts, timing. Each question is
-  asked once, with options and a recommendation, in the task it belongs to
+- Answered on 2026-12-14, each in its task: how data crosses (the admin pulls, V2-A06 Q1); when an order counts
+  (Delivered and payment Approved, AlAsmaPro V2-33 Q1); how people come in (SuperAdmin creates every admin account by
+  hand with the same email as on the store, V2-A07 Q1, R9); the admin keeps that email (V2-A05 Q1); store rows are
+  read-only (V2-A03 Q1). Gmail sign-in needs nothing: people already register on the store with their own email, so
+  AlAsmaPro V2-35 is Dropped.
+- Everything else is open: which books, several authors, price per copy, `BasicExpenses`, the email of a deleted
+  account, a store author with no store account, a store email matching an Admin account, texts, timing. Each
+  question is asked once, with options and a recommendation, in the task it belongs to
   ([integration.md § Open questions](integration.md#open-questions); the [Now](tasks/README.md#now) table shows what
   each task waits on). No business rule here changes until Ziad answers them there.
 
