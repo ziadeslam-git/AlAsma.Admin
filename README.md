@@ -444,3 +444,7 @@ dotnet ef migrations add <Name> --project AlAsma.Admin  # (الأداة في dot
 صُنع لدار **الأسمى للنشر والتوزيع** — *نقطة.. فكرة.. وأثر لا يزول!*
 
 </div>
+
+## Engineering docs
+
+Start at [engineering/README.md](engineering/README.md): the map of the BRD, TRD, ERD, architecture, conventions, testing, design system and the phase task files. Claude Code rules and skills live in [.claude/](.claude/), and [CLAUDE.md](CLAUDE.md) is the session-start file.
