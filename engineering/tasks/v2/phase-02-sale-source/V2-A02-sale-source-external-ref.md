@@ -1,5 +1,5 @@
 # V2-A02 · مصدر البيع ومرجع المتجر (Sale Source + ExternalRef)
-Status: Blocked   Depends on: —
+Status: Ready   Depends on: —
 
 ## What
 
@@ -24,7 +24,7 @@ existing rows are staff-typed and become `Manual`.
 2. DbContext / migration: in the Sale block of `AlAsma.Admin/Data/AppDbContext.cs:34-47` store `Source` as tinyint
    (`HasConversion<byte>()`) with default 1 (`HasDefaultValue(SaleSource.Manual)`), and add a unique filtered index on
    `ExternalRef` (`HasIndex(s => s.ExternalRef).IsUnique().HasFilter("[ExternalRef] IS NOT NULL")`).
-   - The owner approves this schema change before any code (conventions § Data). Q1.
+   - The owner approved this schema change before any code (conventions § Data): Q1, Ziad 2026-12-15.
    - One migration in `AlAsma.Admin/Data/Migrations/`, additive only: two new columns (`Source` tinyint NOT NULL
      DEFAULT 1, `ExternalRef` nvarchar(100) NULL) and one index. Existing rows get `Source = 1` from the default; no
      data is rewritten.
@@ -66,12 +66,13 @@ existing rows are staff-typed and become `Manual`.
 
 ## Blockers
 
-- Q1: the owner's approval of the schema change (conventions § Data), unanswered.
+None.
 
 ## Open Questions
 
 - Q1: Do you approve adding `Sales.Source` (tinyint, default 1 = Manual) and `Sales.ExternalRef` (nvarchar(100),
-  unique when set) in one additive migration? (schema approval, conventions § Data) -> Answer: unanswered (Ziad)
+  unique when set) in one additive migration? (schema approval, conventions § Data) -> Answer: approved (Ziad, 2026-12-15: «موافق»);
+  existing sales take `Source = 1` (Manual). Applying it to production stays Ziad's step.
 
 ## Bugs
 

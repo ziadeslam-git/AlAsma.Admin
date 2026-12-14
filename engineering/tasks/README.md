@@ -14,7 +14,7 @@ Update this table whenever a task changes status (2026-12-14). Rows follow the s
 | Order | Task | Status | Waits on |
 | --- | --- | --- | --- |
 | 1 | [V2-A01 أول مشروع اختبارات](v2/phase-01-test-foundation/V2-A01-first-test-project.md) | Blocked | V2-A01 Q1–Q3 (test project, framework, test database); AlAsmaPro V2-33 (several authors, price per copy); V2-A08 Q5 |
-| 2 | [V2-A02 مصدر البيع ومرجع المتجر](v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) | Blocked | V2-A02 Q1 (schema approval) |
+| 2 | [V2-A02 مصدر البيع ومرجع المتجر](v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) | Ready |  |
 | 3 | [V2-A03 مبيعات المتجر للقراءة فقط](v2/phase-02-sale-source/V2-A03-store-sales-read-only.md) | Blocked | V2-A02 |
 | 4 | [V2-A04 المصدر في الشاشات والتقارير](v2/phase-02-sale-source/V2-A04-source-in-views-reports.md) | Blocked | V2-A02 |
 | 5 | [V2-A05 إيميل الحساب](v2/phase-03-author-link/V2-A05-author-email-column.md) | Ready |  |
@@ -124,9 +124,9 @@ Problems from the Notion Code Review page sit in the task that built that code, 
 | V1 | 5 | [phase-05-dashboards](v1/phase-05-dashboards/README.md) | لوحات التحكم (Admin + Author + Statistics) | Done · 4/4 |
 | V1 | 6 | [phase-06-polish-superadmin](v1/phase-06-polish-superadmin/README.md) | Polish, Error Handling & SuperAdmin Admin Management | Done · 6/6 |
 | V1 | after launch | [post-launch](v1/post-launch/README.md) | Work after Phase 6 (git history + Code Review / Prompts) | Done · 17/17, open bugs listed in the folder |
-| V2 | 1–6 (no weeks) | [v2](v2/README.md) | الربط مع المتجر (Store integration) | Proposed · 0/10 Done (8 Blocked, 1 Ready, 1 To Do) |
+| V2 | 1–6 (no weeks) | [v2](v2/README.md) | الربط مع المتجر (Store integration) | Proposed · 0/10 Done (7 Blocked, 2 Ready, 1 To Do) |
 | V2 | 1 | [phase-01-test-foundation](v2/phase-01-test-foundation/README.md) | أساس الاختبارات (Test foundation) | Blocked · 0/1 |
-| V2 | 2 | [phase-02-sale-source](v2/phase-02-sale-source/README.md) | مصدر البيع (Sale source) | Blocked · 0/3 |
+| V2 | 2 | [phase-02-sale-source](v2/phase-02-sale-source/README.md) | مصدر البيع (Sale source) | Ready · 0/3 |
 | V2 | 3 | [phase-03-author-link](v2/phase-03-author-link/README.md) | ربط المؤلف (Author link) | Ready · 0/1 |
 | V2 | 4 | [phase-04-store-client](v2/phase-04-store-client/README.md) | عميل المتجر (Store client) | Blocked · 0/1 |
 | V2 | 5 | [phase-05-store-sync](v2/phase-05-store-sync/README.md) | مزامنة المتجر (Store sync) | Blocked · 0/3 |

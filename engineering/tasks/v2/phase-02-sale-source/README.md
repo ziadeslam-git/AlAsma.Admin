@@ -1,6 +1,6 @@
 # Phase 2 · مصدر البيع (Sale source)
 
-Status: Blocked · 0/3 Done
+Status: Ready · 0/3 Done
 
 ## Goal
 
@@ -11,7 +11,7 @@ Status: Blocked · 0/3 Done
 3. المصدر في الشاشات والتقارير: عمود وفلتر في المبيعات وتقرير المؤلف ولوحة المؤلف، في تصدير Word و PDF، وتقسيم لوحة
    الأدمن حسب المصدر.
 
-المتطلب: مفيش Phase قبلها في الكود؛ Ziad يجاوب [V2-A02](V2-A02-sale-source-external-ref.md) Q1 (الموافقة على الـ schema).
+المتطلب: مفيش Phase قبلها في الكود، و Ziad وافق على الـ schema ([V2-A02](V2-A02-sale-source-external-ref.md) Q1، 2026-12-15).
 
 بعد Phase 2: الأدمن جاهز يشيل ويعرض صفوف المتجر (لسه فاضية) — جاهزين لـ [Phase 5](../phase-05-store-sync/README.md)
 (المزامنة).
@@ -28,7 +28,7 @@ Status: Blocked · 0/3 Done
 
 | ID                                           | Task                                                                   | Depends on | Status  |
 | -------------------------------------------- | ---------------------------------------------------------------------- | ---------- | ------- |
-| [V2-A02](V2-A02-sale-source-external-ref.md) | مصدر البيع ومرجع المتجر (`Sale.Source` + `ExternalRef`)                | —          | Blocked |
+| [V2-A02](V2-A02-sale-source-external-ref.md) | مصدر البيع ومرجع المتجر (`Sale.Source` + `ExternalRef`)                | —          | Ready   |
 | [V2-A03](V2-A03-store-sales-read-only.md)    | مبيعات المتجر للقراءة فقط (no Edit, no Delete, skipped by bulk edit)   | V2-A02     | Blocked |
 | [V2-A04](V2-A04-source-in-views-reports.md)  | المصدر في الشاشات والتقارير (column, filter, exports, dashboard split) | V2-A02     | Blocked |
 
