@@ -16,7 +16,7 @@ Update this table whenever a task changes status (2026-12-14). Rows follow the s
 | 1 | [V2-A01 أول مشروع اختبارات](v2/phase-01-test-foundation/V2-A01-first-test-project.md) | Blocked | V2-A01 Q1–Q3 (test project, framework, test database); AlAsmaPro V2-33 (several authors, price per copy); V2-A08 Q5 |
 | 2 | [V2-A02 مصدر البيع ومرجع المتجر](v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) | Blocked | V2-A02 Q1 (schema approval) |
 | 3 | [V2-A03 مبيعات المتجر للقراءة فقط](v2/phase-02-sale-source/V2-A03-store-sales-read-only.md) | Blocked | V2-A02 |
-| 4 | [V2-A04 المصدر في الشاشات والتقارير](v2/phase-02-sale-source/V2-A04-source-in-views-reports.md) | Blocked | V2-A04 Q2–Q3 (dashboard split, manual-row label and header); V2-A02 |
+| 4 | [V2-A04 المصدر في الشاشات والتقارير](v2/phase-02-sale-source/V2-A04-source-in-views-reports.md) | Blocked | V2-A04 Q2 (dashboard split); V2-A02 |
 | 5 | [V2-A05 إيميل الحساب](v2/phase-03-author-link/V2-A05-author-email-column.md) | Blocked | V2-A05 Q2–Q3 (email of a soft-deleted account, schema approval) |
 | 6 | [V2-A06 عميل المتجر والإعدادات](v2/phase-04-store-client/V2-A06-store-client-settings.md) | Blocked | V2-A06 Q2 (health check place); V2-A08 Q6; AlAsmaPro V2-32 |
 | 7 | [V2-A07 مؤلفو المتجر بالإيميل](v2/phase-05-store-sync/V2-A07-store-authors-email-match.md) | Blocked | V2-A07 Q2 (store author with no store account); AlAsmaPro V2-34 Q1 (changed store email); V2-A05, V2-A06, AlAsmaPro V2-34 |

@@ -12,8 +12,8 @@ Status: Blocked · 0/3 Done
    الأدمن حسب المصدر.
 
 المتطلب: مفيش Phase قبلها في الكود؛ Ziad يجاوب [V2-A02](V2-A02-sale-source-external-ref.md) Q1 (الموافقة على الـ schema)
-و [V2-A04](V2-A04-source-in-views-reports.md) Q2–Q3
-(تقسيم اللوحة، نص صفوف المعرض وعنوان العمود).
+و [V2-A04](V2-A04-source-in-views-reports.md) Q2
+(تقسيم اللوحة).
 
 بعد Phase 2: الأدمن جاهز يشيل ويعرض صفوف المتجر (لسه فاضية) — جاهزين لـ [Phase 5](../phase-05-store-sync/README.md)
 (المزامنة).

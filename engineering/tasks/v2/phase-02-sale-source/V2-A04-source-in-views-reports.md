@@ -50,7 +50,8 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
 
 ## Acceptance Criteria
 
-- [ ] `/Admin/Sale` (SuperAdmin, Admin) shows the source of every row in the table and the phone cards.
+- [ ] `/Admin/Sale` (SuperAdmin, Admin) shows the source of every row in the table and the phone cards: column header
+      «المصدر», store rows «المتجر الإلكتروني», manual rows «المعرض» (Q1, Q3). Exports use the same text.
 - [ ] The source filter on `/Admin/Sale` shows only manual or only store rows; the count, net total, quantity and
       expenses cards match the filtered rows by hand ([BRD § Financial logic](../../../BRD.md#financial-logic)); paging
       keeps the filter.
@@ -65,7 +66,7 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
 
 ## Blockers
 
-- Q2 and Q3 unanswered.
+- Q2 unanswered.
 - V2-A02 not Done.
 
 ## Open Questions
@@ -82,4 +83,5 @@ the author dashboard; add it to the Word and PDF exports; split the admin dashbo
 
 None recorded.
 - Q3: What do manual (exhibition) rows show in the source column, and what is the column header? Split from Q1 on
-  2026-12-14. No recommendation (Ziad's wording). -> Answer: unanswered (Ziad)
+  2026-12-14. Recommended: «المعرض» for manual rows, «المصدر» for the header. -> Answer: manual rows show «المعرض»
+  and the column header is «المصدر» (Ziad, 2026-12-14).
