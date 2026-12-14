@@ -13,18 +13,19 @@ Update this table whenever a task changes status (2026-12-14). Rows follow the s
 
 | Order | Task | Status | Waits on |
 | --- | --- | --- | --- |
-| 1 | [T010 أول مشروع اختبارات](v2/T010-first-test-project.md) | Blocked | Ziad: add a test project, framework, test database (Q1–Q3); D4, D5, D6, D11 |
-| 2 | [T001 مصدر البيع ومرجع المتجر](v2/T001-sale-source-external-ref.md) | Blocked | Ziad approves the schema change (Q1) |
-| 3 | [T002 مبيعات المتجر للقراءة فقط](v2/T002-store-sales-read-only.md) | Blocked | D10; T001 |
-| 4 | [T003 المصدر في الشاشات والتقارير](v2/T003-source-in-views-reports.md) | Blocked | Ziad: source labels, dashboard split (Q1–Q2); T001 |
-| 5 | [T004 ربط المؤلف بالمتجر](v2/T004-author-store-link-column.md) | Blocked | D7, D8; schema approval and soft-delete rule (Q3–Q4) |
-| 6 | [T005 عميل المتجر والإعدادات](v2/T005-store-client-settings.md) | Blocked | D1, D12; health check place (Q3); AlAsmaPro V2-32 |
-| 7 | [T007 ربط مؤلفي المتجر](v2/T007-store-authors-link-page.md) | Blocked | D7, D8; unlink rule (Q3); T004, T005, AlAsmaPro V2-34 |
-| 8 | [T006 عامل مزامنة المبيعات](v2/T006-store-sales-sync-worker.md) | Blocked | D1–D6, D11, D12; Q1–Q4; T001, T004, T005, T010, AlAsmaPro V2-33 |
-| 9 | [T008 صفحة حالة المزامنة](v2/T008-store-sync-status-page.md) | Blocked | D1, D12; T006 |
-| 10 | [T009 عرض التواريخ بتوقيت مصر](v2/T009-egypt-time-display.md) | To Do | Its turn after T008; `/groom-task` first |
+| 1 | [V2-A01 أول مشروع اختبارات](v2/phase-01-test-foundation/V2-A01-first-test-project.md) | Blocked | V2-A01 Q1–Q3 (test project, framework, test database); AlAsmaPro V2-33 (several authors, price per copy); V2-A08 Q5; V2-A04 Q1 |
+| 2 | [V2-A02 مصدر البيع ومرجع المتجر](v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) | Blocked | V2-A02 Q1 (schema approval) |
+| 3 | [V2-A03 مبيعات المتجر للقراءة فقط](v2/phase-02-sale-source/V2-A03-store-sales-read-only.md) | Blocked | V2-A03 Q1 (read-only store rows); V2-A02 |
+| 4 | [V2-A04 المصدر في الشاشات والتقارير](v2/phase-02-sale-source/V2-A04-source-in-views-reports.md) | Blocked | V2-A04 Q1–Q2 (text for store rows, dashboard split); V2-A02 |
+| 5 | [V2-A05 ربط المؤلف بالمتجر](v2/phase-03-author-link/V2-A05-author-store-link-column.md) | Blocked | V2-A05 Q1–Q3 (store email, soft-delete rule, schema approval); V2-A07 Q1 |
+| 6 | [V2-A06 عميل المتجر والإعدادات](v2/phase-04-store-client/V2-A06-store-client-settings.md) | Blocked | V2-A06 Q1–Q2 (transport, health check place); V2-A08 Q6; AlAsmaPro V2-32 |
+| 7 | [V2-A07 ربط مؤلفي المتجر](v2/phase-05-store-sync/V2-A07-store-authors-link-page.md) | Blocked | V2-A07 Q1–Q2 (how a store author comes in, unlink rule); V2-A05 Q1; V2-A05, V2-A06, AlAsmaPro V2-34 |
+| 8 | [V2-A08 عامل مزامنة المبيعات](v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md) | Blocked | V2-A08 Q1–Q6; V2-A06 Q1; V2-A04 Q1; AlAsmaPro V2-33 (delivered or confirmed, which books, several authors, price per copy); V2-A02, V2-A05, V2-A06, V2-A01 |
+| 9 | [V2-A09 صفحة حالة المزامنة](v2/phase-05-store-sync/V2-A09-store-sync-status-page.md) | Blocked | V2-A06 Q1; V2-A08 Q6; V2-A08 |
+| 10 | [V2-A10 عرض التواريخ بتوقيت مصر](v2/phase-06-egypt-time/V2-A10-egypt-time-display.md) | To Do | Its turn after V2-A09; `/groom-task` first |
 
-No task is Ready until Ziad answers D1–D12 in [integration.md § Owner decisions](../integration.md#owner-decisions).
+Each open question lives in the `## Open Questions` of its own task ("V2-A06 Q1" = question 1 of V2-A06); store-side
+questions live in the AlAsmaPro twin tasks ([integration.md § Open questions](../integration.md#open-questions)).
 Every V1 task is Done ([Index](#index)).
 
 ## Status flow
@@ -49,9 +50,9 @@ To Do ──▶ Ready ──▶ In Progress ──▶ Done
 
 | Step | Skill | What it does |
 | --- | --- | --- |
-| 1. Plan | [`/plan-task`](../claude-skills/skills/plan-task/SKILL.md) | Turns one request into one `TXXX` file (What, Why, How, Acceptance Criteria, Blockers, Open Questions, Bugs). Asks instead of assuming. No code. |
-| 2. Groom | [`/groom-task TXXX`](../claude-skills/skills/groom-task/SKILL.md) | Re-checks a stale task against the code, BRD, TRD, ERD and earlier tasks; asks; rewrites it; applies the readiness gate. |
-| 3. Implement | [`/implement-task TXXX`](../claude-skills/skills/implement-task/SKILL.md) | Builds a Ready task bottom-up (Model → DbContext/migration → Repository/UoW → Service → DTO → Controller → Razor view), builds, checks the pages by hand, converts the file to Required / Implemented / Where / Acceptance, updates indexes and docs. |
+| 1. Plan | [`/plan-task`](../claude-skills/skills/plan-task/SKILL.md) | Turns one request into one task file (`V2-ANN` for new work) (What, Why, How, Acceptance Criteria, Blockers, Open Questions, Bugs). Asks instead of assuming. No code. |
+| 2. Groom | [`/groom-task <ID>`](../claude-skills/skills/groom-task/SKILL.md) | Re-checks a stale task against the code, BRD, TRD, ERD and earlier tasks; asks; rewrites it; applies the readiness gate. |
+| 3. Implement | [`/implement-task <ID>`](../claude-skills/skills/implement-task/SKILL.md) | Builds a Ready task bottom-up (Model → DbContext/migration → Repository/UoW → Service → DTO → Controller → Razor view), builds, checks the pages by hand, converts the file to Required / Implemented / Where / Acceptance, updates indexes and docs. |
 | Debug | [`/debug-task`](../claude-skills/skills/debug-task/SKILL.md) | Reproduces, finds the root cause, fixes, records the bug in the task's `## Bugs`. |
 | Skills | [`/create-skill`](../claude-skills/skills/create-skill/SKILL.md) | Creates or changes a skill. |
 
@@ -64,7 +65,7 @@ owner answers every open question, merges, applies production migrations and dep
 Planned (open) task, course format ([template](../claude-skills/skills/plan-task/templates/task.template.md)):
 
 ```text
-# T001 · title
+# V2-A02 · title
 Status: Ready   Depends on: —
 
 ## What
@@ -107,10 +108,10 @@ Problems from the Notion Code Review page sit in the task that built that code, 
 - Phase tasks keep the step IDs of their Notion phase page, or `P<phase>-NN` in Notion's order when the page has no
   IDs (each phase README says which): `P1-01-project-setup-packages.md`. Never renumbered.
 - Post-launch tasks: `PL-01`, `PL-02`, … in date order, one per real change set.
-- New tasks: next repo-wide number = highest `TXXX` under `engineering/tasks/` + 1 (the first is `T001`) →
-  `TXXX-short-english-slug.md` (slug 2–5 lowercase English words). The folder is chosen with the owner.
-- New integration tasks (the store link) live in [`tasks/v2/`](v2/README.md), one flat list with no weeks (Ziad,
-  2026-12-14).
+- New tasks (V2): next repo-wide number `V2-ANN` = highest `V2-A` number under `engineering/tasks/` + 1 (the first
+  is `V2-A01`) → `V2-ANN-short-english-slug.md` (slug 2–5 lowercase English words), inside a phase folder
+  `tasks/v2/phase-NN-slug/` with its row in that phase README. A new phase folder is chosen with the owner. No week
+  folders (Ziad, 2026-12-14: «ما فيهوش اسابيع»); see [`tasks/v2/`](v2/README.md).
 
 ## Index
 
@@ -123,7 +124,13 @@ Problems from the Notion Code Review page sit in the task that built that code, 
 | V1 | 5 | [phase-05-dashboards](v1/phase-05-dashboards/README.md) | لوحات التحكم (Admin + Author + Statistics) | Done · 4/4 |
 | V1 | 6 | [phase-06-polish-superadmin](v1/phase-06-polish-superadmin/README.md) | Polish, Error Handling & SuperAdmin Admin Management | Done · 6/6 |
 | V1 | after launch | [post-launch](v1/post-launch/README.md) | Work after Phase 6 (git history + Code Review / Prompts) | Done · 17/17, open bugs listed in the folder |
-| V2 | store integration (no weeks) | [v2](v2/README.md) | الربط مع المتجر (Store integration) | Proposed · 0/10 Done (9 Blocked, 1 To Do) |
+| V2 | 1–6 (no weeks) | [v2](v2/README.md) | الربط مع المتجر (Store integration) | Proposed · 0/10 Done (9 Blocked, 1 To Do) |
+| V2 | 1 | [phase-01-test-foundation](v2/phase-01-test-foundation/README.md) | أساس الاختبارات (Test foundation) | Blocked · 0/1 |
+| V2 | 2 | [phase-02-sale-source](v2/phase-02-sale-source/README.md) | مصدر البيع (Sale source) | Blocked · 0/3 |
+| V2 | 3 | [phase-03-author-link](v2/phase-03-author-link/README.md) | ربط المؤلف (Author link) | Blocked · 0/1 |
+| V2 | 4 | [phase-04-store-client](v2/phase-04-store-client/README.md) | عميل المتجر (Store client) | Blocked · 0/1 |
+| V2 | 5 | [phase-05-store-sync](v2/phase-05-store-sync/README.md) | مزامنة المتجر (Store sync) | Blocked · 0/3 |
+| V2 | 6 | [phase-06-egypt-time](v2/phase-06-egypt-time/README.md) | توقيت مصر (Egypt time) | To Do · 0/1 |
 
 Counts come from each folder README's `Status:` line; a phase README notes where the code differs from Notion.
 

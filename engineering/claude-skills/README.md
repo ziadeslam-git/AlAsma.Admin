@@ -16,15 +16,15 @@ templates the skills fill in. Start from [`../README.md`](../README.md) for the 
 
 ## Rules
 
-| Rule                                                       | What it enforces                                                                                                                      |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| [`reading-route.md`](rules/reading-route.md)               | The one reading path: what to read first, how to find the task whose turn it is (Now), which doc for which work, what never to read.  |
-| [`no-assumptions.md`](rules/no-assumptions.md)             | Never guess; ask with options; code beats docs.                                                                                       |
-| [`task-workflow.md`](rules/task-workflow.md)               | Status flow, readiness gate, IDs, one task at a time.                                                                                 |
-| [`docs-stay-current.md`](rules/docs-stay-current.md)       | Which doc changes with which kind of work.                                                                                            |
-| [`bugs-trace-to-tasks.md`](rules/bugs-trace-to-tasks.md)   | Every bug is a line in its task's `## Bugs`.                                                                                          |
-| [`repo-safety.md`](rules/repo-safety.md)                   | No push to `master`, no merge, no production migration or deploy, no secrets.                                                         |
-| [`integration-contract.md`](rules/integration-contract.md) | The store link: one Contract in both repos, twin tasks, no shared database, store rows by the worker only, no session decides D1–D12. |
+| Rule                                                       | What it enforces                                                                                                                                 |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`reading-route.md`](rules/reading-route.md)               | The one reading path: what to read first, how to find the task whose turn it is (Now), which doc for which work, what never to read.             |
+| [`no-assumptions.md`](rules/no-assumptions.md)             | Never guess; ask with options; code beats docs.                                                                                                  |
+| [`task-workflow.md`](rules/task-workflow.md)               | Status flow, readiness gate, IDs, one task at a time.                                                                                            |
+| [`docs-stay-current.md`](rules/docs-stay-current.md)       | Which doc changes with which kind of work.                                                                                                       |
+| [`bugs-trace-to-tasks.md`](rules/bugs-trace-to-tasks.md)   | Every bug is a line in its task's `## Bugs`.                                                                                                     |
+| [`repo-safety.md`](rules/repo-safety.md)                   | No push to `master`, no merge, no production migration or deploy, no secrets.                                                                    |
+| [`integration-contract.md`](rules/integration-contract.md) | The store link: one Contract in both repos, twin tasks, no shared database, store rows by the worker only, only Ziad answers its open questions. |
 
 ## Skills
 

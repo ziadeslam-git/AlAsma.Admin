@@ -1,4 +1,4 @@
-# T009 · عرض التواريخ بتوقيت مصر (show dates in Egypt time)
+# V2-A10 · عرض التواريخ بتوقيت مصر (show dates in Egypt time)
 Status: To Do   Depends on: —
 
 ## What
@@ -10,12 +10,12 @@ would show the same way. Show sale dates in Egypt time on every page and export,
 ## Why
 
 - R7 «من ناحية الفرونت اند او من ناحية الفيو بقى، طالما احنا شغالين على الام في سي».
-- [integration.md § Changes in this repo](../../integration.md#changes-in-this-repo), row T009 ("store dates arrive
-  in UTC") and [§ Mapping](../../integration.md#mapping-a-store-line-to-an-admin-sale) (`SaleDate = deliveredAt`).
-- Conventions § Data: dates in UTC. BRD [Future direction](../../BRD.md#future-direction), scale rules: "UTC stored,
+- [integration.md § Changes in this repo](../../../integration.md#changes-in-this-repo), row V2-A10 ("store dates arrive
+  in UTC") and [§ Mapping](../../../integration.md#mapping-a-store-line-to-an-admin-sale) (`SaleDate = deliveredAt`).
+- Conventions § Data: dates in UTC. BRD [Future direction](../../../BRD.md#future-direction), scale rules: "UTC stored,
   Egypt time only in the UI".
-- No D-id. In the [order of work](../../integration.md#order-of-work) it comes last (after T008); it does not depend
-  on another task's code.
+- No open question. In the [order of work](../../../integration.md#order-of-work) it comes last (after V2-A09); it does
+  not depend on another task's code.
 
 ## How
 
@@ -53,7 +53,7 @@ would show the same way. Show sale dates in Egypt time on every page and export,
 
 ## Blockers
 
-None. `/groom-task` before it starts; its turn comes after T008 in the order of work.
+None. `/groom-task` before it starts; its turn comes after V2-A09 in the order of work.
 
 ## Open Questions
 

@@ -121,8 +121,9 @@ Ready prompts that start a session down this path: [claude-skills/prompts.md](cl
 
 The store link between this admin and AlAsmaPro (the online store): requirements in Ziad's words, the two systems
 today, the Contract (authentication, delivered-sales feed, store-authors feed, errors), how a store line becomes an
-admin sale, authors and identity, the changes on each side, the order of work, the owner decisions D1–D12 and the
-risks. Status: Proposed. Read it for any task in [`tasks/v2/`](tasks/v2/README.md) or any change to the link.
+admin sale, authors and identity, the changes on each side, the order of work, where the open questions live (each
+in its own task) and the risks. Status: Proposed. Read it for any task in [`tasks/v2/`](tasks/v2/README.md) or any
+change to the link.
 
 - Requirements
 - The two systems today
@@ -133,7 +134,7 @@ risks. Status: Proposed. Read it for any task in [`tasks/v2/`](tasks/v2/README.m
 - Changes in this repo
 - Changes on the store side
 - Order of work
-- Owner decisions
+- Open questions
 - Risks
 
 ## Tasks
@@ -160,7 +161,13 @@ risks. Status: Proposed. Read it for any task in [`tasks/v2/`](tasks/v2/README.m
 | [v1/phase-05-dashboards](tasks/v1/phase-05-dashboards/README.md) | Phase 5 — Admin and Author dashboards, statistics |
 | [v1/phase-06-polish-superadmin](tasks/v1/phase-06-polish-superadmin/README.md) | Phase 6 — Polish, error handling, SuperAdmin Admin management |
 | [v1/post-launch](tasks/v1/post-launch/README.md) | Work after Phase 6, from git history and the Code Review / Prompts pages |
-| [v2](tasks/v2/README.md) | The store link with AlAsmaPro (`TXXX` tasks, no weeks), from [integration.md](integration.md) |
+| [v2](tasks/v2/README.md) | The store link with AlAsmaPro (`V2-A01`–`V2-A10`, six phases, no weeks), from [integration.md](integration.md) |
+| [v2/phase-01-test-foundation](tasks/v2/phase-01-test-foundation/README.md) | V2 Phase 1 — first test project |
+| [v2/phase-02-sale-source](tasks/v2/phase-02-sale-source/README.md) | V2 Phase 2 — `Sale.Source` + `ExternalRef`, read-only store rows, source in views and reports |
+| [v2/phase-03-author-link](tasks/v2/phase-03-author-link/README.md) | V2 Phase 3 — `Author.StoreAuthorId` |
+| [v2/phase-04-store-client](tasks/v2/phase-04-store-client/README.md) | V2 Phase 4 — store client, settings, health check |
+| [v2/phase-05-store-sync](tasks/v2/phase-05-store-sync/README.md) | V2 Phase 5 — store authors link page, sales sync worker, sync status page |
+| [v2/phase-06-egypt-time](tasks/v2/phase-06-egypt-time/README.md) | V2 Phase 6 — dates shown in Egypt time |
 
 ## `claude-skills/`
 

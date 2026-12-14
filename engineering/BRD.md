@@ -25,8 +25,9 @@ Notion pages and the code disagree, the code is today's truth and the difference
 All three are rows of the same `Authors` table, told apart by `Role`; login is Code + Password for everyone.
 
 Store authors (authors with an account on the online store) are linked to their admin `Author` row by
-`StoreAuthorId` (Proposed, [T004](tasks/v2/T004-author-store-link-column.md) /
-[T007](tasks/v2/T007-store-authors-link-page.md)); their admin login stays Code + Password, made by hand by SuperAdmin.
+`StoreAuthorId` (Proposed, [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-store-link-column.md) /
+[V2-A07](tasks/v2/phase-05-store-sync/V2-A07-store-authors-link-page.md)); their admin login stays Code + Password, made
+by hand by SuperAdmin.
 
 | Action | SuperAdmin | Admin | Author |
 | --- | --- | --- | --- |
@@ -229,11 +230,11 @@ Requirements, from Ziad's request (2026-12-14), in his words:
 - Answered by this request (2026-12-14): the earlier open owner question "internal and online sales in the same
   reports" ([Future direction](#future-direction), owner decisions needed first) is answered by Ziad's request: store
   sales go to the same Sales records, marked by their source (R1, R2).
-- Everything else is open. The decisions D1–D12 (how data crosses, when an order counts, which books, several
-  authors, price per copy, `BasicExpenses`, how authors come in, email, Gmail sign-in, read-only store rows, texts,
-  timing) are listed once, with options and recommendations, in
-  [integration.md § Owner decisions](integration.md#owner-decisions). No business rule here changes until Ziad
-  answers them there.
+- Everything else is open: how data crosses, when an order counts, which books, several authors, price per copy,
+  `BasicExpenses`, how authors come in, email, Gmail sign-in, read-only store rows, texts, timing. Each question is
+  asked once, with options and a recommendation, in the task it belongs to
+  ([integration.md § Open questions](integration.md#open-questions); the [Now](tasks/README.md#now) table shows what
+  each task waits on). No business rule here changes until Ziad answers them there.
 
 ## Notion vs code
 

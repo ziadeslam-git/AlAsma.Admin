@@ -1,6 +1,6 @@
 ---
 name: <verb-noun>
-description: Use when <trigger: what the owner says or does, e.g. "/verb-noun TXXX" or "<كلمة بالعربي>">. <What it produces, in one line.>
+description: Use when <trigger: what the owner says or does, e.g. "/verb-noun <ID>" or "<كلمة بالعربي>">. <What it produces, in one line.>
 ---
 
 # <Title>

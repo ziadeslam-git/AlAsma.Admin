@@ -1,4 +1,4 @@
-# Groom report · TXXX · <عنوان التاسك>
+# Groom report · <ID> · <عنوان التاسك>
 
 Date: YYYY-MM-DD   Status before: <To Do | Blocked | Ready>   Depends on: <IDs and their status>
 
@@ -34,4 +34,4 @@ Roles affected: <SuperAdmin / Admin / Author>
 
 - Rewrite: <yes / no>; sections: <What, How, Acceptance Criteria>
 - Docs to update: <`engineering/BRD.md` § <section>, ... / none>
-- Status after: <Ready | Blocked (Q1, Q2) | To Do (waits on TXXX) | Done or Cancelled (already in code: `path:line`)>
+- Status after: <Ready | Blocked (Q1, Q2) | To Do (waits on <ID>) | Done or Cancelled (already in code: `path:line`)>

@@ -27,13 +27,13 @@ time. This repo has no `AGENTS.md`: `CLAUDE.md` and the rules in [`rules/`](rule
 ## Groom an old or To Do task
 
 ```text
-/groom-task <TXXX>
+/groom-task <ID>
 ```
 
 ## Build a Ready task
 
 ```text
-/implement-task <TXXX>
+/implement-task <ID>
 ```
 
 ## Fix a bug
@@ -45,8 +45,8 @@ time. This repo has no `AGENTS.md`: `CLAUDE.md` and the rules in [`rules/`](rule
 ## Work on the store link
 
 ```text
-/integration-task <TXXX من engineering/tasks/v2، أو التغيير المطلوب في الربط مع المتجر>
-اقرا Contract وMapping وOwner decisions في engineering/integration.md، ولو أي D مستخدمة لسه من غير إجابة وقّف واسألني.
+/integration-task <V2-ANN من engineering/tasks/v2/phase-…، أو التغيير المطلوب في الربط مع المتجر>
+اقرا Contract وMapping وOpen questions في engineering/integration.md، ولو أي سؤال التاسك مستنياه (في Open Questions بتاعتها أو "waits on" في Blockers) لسه من غير إجابة وقّف واسألني.
 افتح التاسك التوأم في AlAsmaPro للقراية بس، وما تغيرش فيها حاجة.
 ```
 

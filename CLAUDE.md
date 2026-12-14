@@ -28,9 +28,9 @@ Verify = build + manual check of the affected Razor page with each role that see
 
 ## Engineering system
 
-- `/plan-task`: turn one request into one task file `TXXX`; asks instead of assuming; no code.
-- `/groom-task TXXX`: check a stale task against the code, BRD, TRD and earlier tasks; ask; rewrite it.
-- `/implement-task TXXX`: build a Ready task bottom-up, verify, convert the task file, update indexes and docs.
+- `/plan-task`: turn one request into one task file `V2-ANN` (in a phase folder under `engineering/tasks/v2/`); asks instead of assuming; no code.
+- `/groom-task <ID>`: check a stale task against the code, BRD, TRD and earlier tasks; ask; rewrite it.
+- `/implement-task <ID>`: build a Ready task bottom-up, verify, convert the task file, update indexes and docs.
 - `/debug-task`: reproduce, find the root cause, fix, record it in the task's `## Bugs`.
-- `/integration-task TXXX`: the store link with AlAsmaPro (`engineering/integration.md`, `engineering/tasks/v2/`): check the owner decisions and the twin task, then plan or build this repo's half; keep the Contract the same in both repos.
+- `/integration-task <V2-ANN>`: the store link with AlAsmaPro (`engineering/integration.md`, `engineering/tasks/v2/`): check the task's open questions and the twin task, then plan or build this repo's half; keep the Contract the same in both repos.
 - `/create-skill`: create or change a skill in this repo.

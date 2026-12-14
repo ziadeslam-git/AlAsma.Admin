@@ -57,8 +57,9 @@ For every page the change touches, write the result in the task file:
   another database): report it; do not change settings, the database or the code to hide it.
 - A page that cannot be checked by hand (no data, no role account): say "not run" and why.
 
-## When T010 lands
+## When V2-A01 lands
 
-The store link plans the first test project in [T010](tasks/v2/T010-first-test-project.md) (Proposed, waiting on the
-owner's decision to add one). Until it is Done, everything above holds: no test project, no test step in CI. When it
-lands, T010 updates this page (Commands, CI) in the same change.
+The store link plans the first test project in
+[V2-A01](tasks/v2/phase-01-test-foundation/V2-A01-first-test-project.md) (V2 Phase 1, Blocked: V2-A01 Q1 asks the
+owner whether to add one). Until it is Done, everything above holds: no test project, no test step in CI. When it
+lands, V2-A01 updates this page (Commands, CI) in the same change.

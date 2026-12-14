@@ -162,16 +162,17 @@ New columns:
 
 | Table | Column | Type | Null | Default | Notes | Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Sales` | `Source` | tinyint (enum `SaleSource`: Manual = 1, Store = 2) | no | 1 | Every existing row becomes Manual; Store only from the sync worker | [T001](tasks/v2/T001-sale-source-external-ref.md) |
-| `Sales` | `ExternalRef` | nvarchar(100) | yes | | The store feed's `lineKey`; unique filtered index when not null | [T001](tasks/v2/T001-sale-source-external-ref.md) |
-| `Authors` | `StoreAuthorId` | int | yes | | The store's `Catalog.Author.Id`; unique filtered index when not null; the only link between the two systems | [T004](tasks/v2/T004-author-store-link-column.md) |
-| `Authors` | `Email` | nvarchar (length set with D8) | yes | | Only if D8 allows the admin to keep the store email | [T004](tasks/v2/T004-author-store-link-column.md) |
+| `Sales` | `Source` | tinyint (enum `SaleSource`: Manual = 1, Store = 2) | no | 1 | Every existing row becomes Manual; Store only from the sync worker | [V2-A02](tasks/v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) |
+| `Sales` | `ExternalRef` | nvarchar(100) | yes | | The store feed's `lineKey`; unique filtered index when not null | [V2-A02](tasks/v2/phase-02-sale-source/V2-A02-sale-source-external-ref.md) |
+| `Authors` | `StoreAuthorId` | int | yes | | The store's `Catalog.Author.Id`; unique filtered index when not null; the only link between the two systems | [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-store-link-column.md) |
+| `Authors` | `Email` | nvarchar (length set with V2-A05 Q1) | yes | | Only if V2-A05 Q1 allows the admin to keep the store email | [V2-A05](tasks/v2/phase-03-author-link/V2-A05-author-store-link-column.md) |
 
-New tables ([T006](tasks/v2/T006-store-sales-sync-worker.md)); both on `BaseEntity` (`Id`, `CreatedAt`, `UpdatedAt`):
+New tables ([V2-A08](tasks/v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md)); both on `BaseEntity` (`Id`,
+`CreatedAt`, `UpdatedAt`):
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `StoreSyncStates` | `Feed`, `Cursor`, `LastRunAt`, `LastSuccessAt`, `LastError` | One row per feed; the cursor is opaque (the store encodes it); lengths of `Feed` and `Cursor` open (T006 Q2) |
+| `StoreSyncStates` | `Feed`, `Cursor`, `LastRunAt`, `LastSuccessAt`, `LastError` | One row per feed; the cursor is opaque (the store encodes it); lengths of `Feed` and `Cursor` open (V2-A08 Q2) |
 | `StoreSyncUnmapped` | `LineKey` (unique), `StoreAuthorId`, `AuthorName`, `BookTitle`, `Quantity`, `UnitPrice`, `SaleDate`, `FirstSeenAt` | Store lines whose author is not linked yet; moved into `Sales` on the next run after SuperAdmin links the author |
 
 New indexes:
@@ -187,7 +188,7 @@ erDiagram
     Authors ||--o{ Sales : "AuthorId (nullable)"
     Authors {
         int StoreAuthorId "PROPOSED, null, unique when set"
-        nvarchar Email "PROPOSED, only if D8"
+        nvarchar Email "PROPOSED, only if V2-A05 Q1 allows"
     }
     Sales {
         tinyint Source "PROPOSED, default 1 Manual, 2 Store"

@@ -108,17 +108,17 @@ the worker is one more caller of services, and no controller talks to the store.
 ```text
 AlAsma.Admin/
 ├── Program.cs                    + StoreIntegration options, AddHttpClient<IStoreClient, StoreClient>, AddHealthChecks,
-│                                   AddHostedService<StoreSyncWorker>                      (T005, T006)
-├── Models/                       + SaleSource enum; Sale.Source, Sale.ExternalRef (T001); Author.StoreAuthorId (T004);
-│                                   StoreSyncState, StoreSyncUnmapped (T006)
+│                                   AddHostedService<StoreSyncWorker>                      (V2-A06, V2-A08)
+├── Models/                       + SaleSource enum; Sale.Source, Sale.ExternalRef (V2-A02); Author.StoreAuthorId (V2-A05);
+│                                   StoreSyncState, StoreSyncUnmapped (V2-A08)
 ├── Data/                         + one additive migration per schema task, same change in schema.sql
-├── Interfaces/                   + IStoreClient (T005), sync and author-link service interfaces (T006, T007)
-├── Repositories/UnitOfWork.cs    + StoreSyncStates, StoreSyncUnmapped repositories (T006)
+├── Interfaces/                   + IStoreClient (V2-A06), sync and author-link service interfaces (V2-A08, V2-A07)
+├── Repositories/UnitOfWork.cs    + StoreSyncStates, StoreSyncUnmapped repositories (V2-A08)
 ├── Services/StoreIntegration/    + StoreClient (typed HttpClient), StoreSalesSyncService, StoreSyncWorker
-│                                   (BackgroundService), StoreAuthorLinkService               (T005, T006, T007)
+│                                   (BackgroundService), StoreAuthorLinkService               (V2-A06, V2-A08, V2-A07)
 ├── DTOs/StoreIntegration/        + Contract feed DTOs, store-author list item, sync status view model
-└── Areas/SuperAdmin/             + StoreAuthorsController + Views/StoreAuthors (T007),
-                                    StoreSyncController + Views/StoreSync (T008)
+└── Areas/SuperAdmin/             + StoreAuthorsController + Views/StoreAuthors (V2-A07),
+                                    StoreSyncController + Views/StoreSync (V2-A09)
 ```
 
 ```text
@@ -131,5 +131,5 @@ Areas/SuperAdmin/Controllers (StoreAuthors, StoreSync) ──▶ service interfa
 - `IStoreClient` lives in `Interfaces/`, its class in `Services/StoreIntegration/`; only services call it.
 - The worker writes only through `IUnitOfWork`, one `SaveChangesAsync` per page; `TotalAmount` still comes only from
   `SaleService`.
-- Store rows are shown by the existing Sales pages, author report, dashboards and exports (T003); the Sales controller
+- Store rows are shown by the existing Sales pages, author report, dashboards and exports (V2-A04); the Sales controller
   never calls the store.

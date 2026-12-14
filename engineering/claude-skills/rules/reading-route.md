@@ -17,13 +17,14 @@ task has what it needs, and never read outside the route. If a fact the task nee
 
 ## Step 2 · Find the task whose turn it is
 
-1. The owner named a task (`TXXX`, a phase task `P4-03`, a post-launch task `PL-01`): open that file. Go to step 3.
+1. The owner named a task (a V2 task `V2-A01`, a phase task `P4-03`, a post-launch task `PL-01`): open that file. Go to step 3.
 2. The owner asked for new work with no task: run `/plan-task`. No code before the task file exists.
 3. The owner asked "what's next" or named no task: open [`tasks/README.md`](../../tasks/README.md) →
    [Now](../../tasks/README.md#now) and take the first row, In Progress or Ready, whose Waits on is empty. Never start a
    Blocked or To Do task, or a row that still waits on something; report what it waits on.
-4. Then read the task's folder README (its phase folder, or [`tasks/v2/README.md`](../../tasks/v2/README.md) for the
-   store link) for the goal and the order of its tasks.
+4. Then read the task's folder README (its phase folder: `tasks/v1/phase-…` or `tasks/v2/phase-…`, with
+   [`tasks/v2/README.md`](../../tasks/v2/README.md) for the store link as a whole) for the goal and the order of its
+   tasks.
 
 ## Step 3 · Read the task file whole
 
@@ -41,7 +42,7 @@ sections to read next. If Open Questions has an unanswered item, stop and ask be
 | Anything visible (a Razor view, an export) | [`design-system/README.md`](../../design-system/README.md): Order of authority, Tokens, Rules, Components, Behaviour |
 | Code style, naming, the done checklist | [`conventions.md`](../../conventions.md): the section for the layer, then Definition of done |
 | The build and the manual check | [`testing.md`](../../testing.md): Commands, Local run, Manual check, Failure handling |
-| The store link (anything in `tasks/v2/` or [`integration.md`](../../integration.md)) | [`integration.md`](../../integration.md): Contract, Mapping a store line to an admin sale, Owner decisions (and Authors and identity when the task touches authors); then [`integration-contract.md`](integration-contract.md); then the twin task in the AlAsmaPro repo (`engineering/tasks/v2/`), only to check the contract, never to change it |
+| The store link (anything in `tasks/v2/` or [`integration.md`](../../integration.md)) | [`integration.md`](../../integration.md): Contract, Mapping a store line to an admin sale, Open questions (and Authors and identity when the task touches authors); then [`integration-contract.md`](integration-contract.md); then the twin task in the AlAsmaPro repo (`engineering/tasks/v2/`), only to check the contract, never to change it |
 | A bug | The `## Bugs` of the task that owns the feature, then `/debug-task` |
 
 Then the code the task names, by targeted search (`AlAsma.Admin/Models/`, `Services/`, `Areas/<Area>/Controllers/`,

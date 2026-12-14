@@ -1,4 +1,6 @@
-# TXXX · <عنوان التاسك في سطر>
+<!-- <ID> = the next repo-wide V2-ANN (highest V2-A number under engineering/tasks/ + 1). File: V2-ANN-short-english-slug.md inside engineering/tasks/v2/phase-NN-slug/, with its row in that phase README. No week folders. -->
+
+# <ID> · <عنوان التاسك في سطر>
 
 Status: To Do   Depends on: —
 
@@ -29,7 +31,7 @@ Status: To Do   Depends on: —
 
 ## Blockers
 
-None.
+None. <أو: Waits on <ID> Qn (<السؤال باختصار>) — السؤال عايش في التاسك دي بس، مش بيتكرر هنا.>
 
 ## Open Questions
 

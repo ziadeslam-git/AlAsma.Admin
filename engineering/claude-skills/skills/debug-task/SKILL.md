@@ -21,7 +21,7 @@ description: Use when the owner reports an error or wrong behaviour in AlAsma.Ad
 
 1. Collect: exact error text or the wrong number, URL, role, input, expected vs actual, local or production.
 2. Reproduce locally: `dotnet run --project AlAsma.Admin/AlAsma.Admin.csproj` against the local database, sign in with that role, repeat the steps; keep the real output (log line, page, value).
-3. Find the task: grep `engineering/tasks/` for the failing path, type, action or message (`## Where`), then the feature words. One match → that task; several → ask; none → ask whether to plan a TXXX task.
+3. Find the task: grep `engineering/tasks/` for the failing path, type, action or message (`## Where`), then the feature words. One match → that task; several → ask; none → ask whether to plan a new task (`/plan-task`).
 4. Read that task (Required, Acceptance, Notes, earlier Bugs) and its BRD/TRD sections; decide bug or intended behaviour.
 5. Trace the root cause in the code; write it as `path:line` and why it fails.
 6. Propose to the owner: cause, fix, files, the manual check. Wait for the go-ahead.
