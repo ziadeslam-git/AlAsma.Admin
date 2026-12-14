@@ -1,6 +1,6 @@
 # V2 · الربط مع المتجر (Store integration)
 
-Status: Proposed (2026-12-14) · 0/10 Done (9 Blocked, 1 To Do)
+Status: Proposed (2026-12-14) · 0/10 Done (8 Blocked, 1 Ready, 1 To Do)
 
 Goal: the admin and the online store (AlAsmaPro backend + alasma-web frontend) become one system for sales and authors,
 as Ziad asked on 2026-12-14:
@@ -40,7 +40,7 @@ in AlAsmaPro and the phase acceptance. Task IDs `V2-A01`–`V2-A10` are repo-wid
 | ------------------------------------- | -------------------------------------------------------------- | ---------------------- | ------------------ |
 | 1 · أساس الاختبارات (Test foundation) | [phase-01-test-foundation](phase-01-test-foundation/README.md) | V2-A01                 | Blocked · 0/1 Done |
 | 2 · مصدر البيع (Sale source)          | [phase-02-sale-source](phase-02-sale-source/README.md)         | V2-A02, V2-A03, V2-A04 | Blocked · 0/3 Done |
-| 3 · ربط المؤلف (Author link)          | [phase-03-author-link](phase-03-author-link/README.md)         | V2-A05                 | Blocked · 0/1 Done |
+| 3 · ربط المؤلف (Author link)          | [phase-03-author-link](phase-03-author-link/README.md)         | V2-A05                 | Ready · 0/1 Done   |
 | 4 · عميل المتجر (Store client)        | [phase-04-store-client](phase-04-store-client/README.md)       | V2-A06                 | Blocked · 0/1 Done |
 | 5 · مزامنة المتجر (Store sync)        | [phase-05-store-sync](phase-05-store-sync/README.md)           | V2-A07, V2-A08, V2-A09 | Blocked · 0/3 Done |
 | 6 · توقيت مصر (Egypt time)            | [phase-06-egypt-time](phase-06-egypt-time/README.md)           | V2-A10                 | To Do · 0/1 Done   |
@@ -82,7 +82,7 @@ The store side is tracked in the AlAsmaPro repo (`engineering/tasks/v2/`) and th
 | [V2-A02](phase-02-sale-source/V2-A02-sale-source-external-ref.md) | مصدر البيع ومرجع المتجر (`Sale.Source` + `ExternalRef`)                                | 2     | —                                                                | Blocked |
 | [V2-A03](phase-02-sale-source/V2-A03-store-sales-read-only.md)    | مبيعات المتجر للقراءة فقط (no Edit, no Delete, skipped by bulk edit)                   | 2     | V2-A02                                                           | Blocked |
 | [V2-A04](phase-02-sale-source/V2-A04-source-in-views-reports.md)  | المصدر في الشاشات والتقارير (column, filter, exports, dashboard split)                 | 2     | V2-A02                                                           | Blocked |
-| [V2-A05](phase-03-author-link/V2-A05-author-email-column.md)      | إيميل الحساب (`Author.Email`، نفس إيميل المتجر)                                        | 3     | —                                                                | Blocked |
+| [V2-A05](phase-03-author-link/V2-A05-author-email-column.md)      | إيميل الحساب (`Author.Email`، نفس إيميل المتجر)                                        | 3     | —                                                                | Ready   |
 | [V2-A06](phase-04-store-client/V2-A06-store-client-settings.md)   | عميل المتجر والإعدادات (typed `HttpClient`, `StoreIntegration` settings, health check) | 4     | AlAsmaPro V2-32                                                  | Blocked |
 | [V2-A07](phase-05-store-sync/V2-A07-store-authors-email-match.md) | مؤلفو المتجر بالإيميل (Feed 2 list, matched by email, SuperAdmin)                      | 5     | V2-A05, V2-A06, AlAsmaPro V2-34                                  | Blocked |
 | [V2-A08](phase-05-store-sync/V2-A08-store-sales-sync-worker.md)   | عامل مزامنة المبيعات (hosted worker, Feed 1, unmapped lines, cursor)                   | 5     | V2-A02, V2-A05, V2-A06, V2-A01, AlAsmaPro V2-33, AlAsmaPro V2-34 | Blocked |

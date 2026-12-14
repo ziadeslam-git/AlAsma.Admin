@@ -1,6 +1,6 @@
 # Phase 3 · ربط المؤلف (Author link)
 
-Status: Blocked · 0/1 Done
+Status: Ready · 0/1 Done
 
 ## Goal
 
@@ -11,8 +11,8 @@ Status: Blocked · 0/1 Done
 2. SuperAdmin بيكتب الإيميل بإيده في فورم الإنشاء والتعديل الموجودين، لحسابات Admin و Author، وهو نفس الإيميل اللي الشخص
    مسجل بيه على المتجر (R9؛ Ziad 18:23: «أعمله باليد بنفس الإيميل»).
 
-المتطلب: مفيش Phase قبلها في الكود؛ V2-A05 Q1 اتجاوب (الأدمن بيشيل الإيميل)، و Ziad يجاوب
-[V2-A05](V2-A05-author-email-column.md) Q3 (الموافقة على الـ schema). Q2 اتجاوب: الحساب المحذوف إيميله يفضل محجوز.
+المتطلب: مفيش Phase قبلها في الكود، وأسئلة [V2-A05](V2-A05-author-email-column.md) اتجاوبت كلها: الأدمن بيشيل الإيميل
+(Q1)، الحساب المحذوف إيميله يفضل محجوز (Q2)، و Ziad وافق على الـ schema (Q3، 2026-12-15).
 
 بعد Phase 3: الإيميل بيتكتب في الحسابات — جاهزين لصفحة مؤلفي المتجر بالإيميل في
 [Phase 5](../phase-05-store-sync/README.md).
@@ -31,7 +31,7 @@ Status: Blocked · 0/1 Done
 
 | ID                                      | Task                                            | Depends on | Status  |
 | --------------------------------------- | ----------------------------------------------- | ---------- | ------- |
-| [V2-A05](V2-A05-author-email-column.md) | إيميل الحساب (`Author.Email`، نفس إيميل المتجر) | —          | Blocked |
+| [V2-A05](V2-A05-author-email-column.md) | إيميل الحساب (`Author.Email`، نفس إيميل المتجر) | —          | Ready   |
 
 ## Phase acceptance
 

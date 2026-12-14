@@ -1,5 +1,5 @@
 # V2-A05 · إيميل الحساب (`Author.Email`، نفس إيميل المتجر)
-Status: Blocked   Depends on: —
+Status: Ready   Depends on: —
 
 ## What
 
@@ -27,12 +27,12 @@ by it (V2-A07, V2-A08). Nothing creates an admin account automatically.
 
 1. Model: `AlAsma.Admin/Models/Author.cs` (class at `:8`) gets `public string? Email { get; set; }` with
    `[MaxLength(256)]`, the length of the store's account email (`AspNetUsers.Email` nvarchar(256), AlAsmaPro
-   `src/AlAsmaPro.Infrastructure/Persistence/Migrations/AppDbContextModelSnapshot.cs:2686-2688`); the length is part of
-   Q3. The `[NotMapped]` fields (`:36`, `:49`) do not change.
+   `src/AlAsmaPro.Infrastructure/Persistence/Migrations/AppDbContextModelSnapshot.cs:2686-2688`); the length was
+   approved in Q3. The `[NotMapped]` fields (`:36`, `:49`) do not change.
 2. DbContext / migration: in the Author block of `AlAsma.Admin/Data/AppDbContext.cs:25-31` add a unique filtered index
    `HasIndex(a => a.Email).IsUnique().HasFilter("[Email] IS NOT NULL")`. Like `IX_Authors_Code`, the index covers
    soft-deleted rows (query filter `:30`), so a deleted account keeps its email (Q2).
-   - The owner approves this schema change before any code (conventions § Data). Q3.
+   - The owner approved this schema change before any code (conventions § Data): Q3, Ziad 2026-12-15.
    - One migration in `AlAsma.Admin/Data/Migrations/`, additive only: `Authors.Email` nvarchar(256) NULL and one index.
      No row changes.
    - `AlAsma.Admin/Data/schema.sql`: same change in the idempotent style of `:109-116` (column) and `:78-88` (index),
@@ -77,7 +77,7 @@ by it (V2-A07, V2-A08). Nothing creates an admin account automatically.
 
 ## Blockers
 
-- Q3 unanswered.
+None.
 
 ## Open Questions
 
@@ -93,7 +93,8 @@ by it (V2-A07, V2-A08). Nothing creates an admin account automatically.
   2026-12-15: «الإيميل يفضل محجوز»). A soft-deleted account keeps its email, no new account can take it, and that
   person's store sales stay unmapped.
 - Q3: Do you approve adding `Authors.Email` (nvarchar(256), null, unique when set) in one additive migration? (schema
-  approval, conventions § Data) -> Answer: unanswered (Ziad)
+  approval, conventions § Data) -> Answer: approved (Ziad, 2026-12-15: «موافق»): `Authors.Email` nvarchar(256),
+  null, unique when set, in one additive migration. Applying it to production stays Ziad's step.
 
 ## Bugs
 
