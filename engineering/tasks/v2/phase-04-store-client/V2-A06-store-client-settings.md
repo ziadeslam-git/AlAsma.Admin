@@ -16,7 +16,7 @@ Add the `StoreIntegration` settings section, a typed `HttpClient` behind `IStore
   [§ Changes in this repo](../../../integration.md#changes-in-this-repo), row V2-A06.
 - [Integration contract rule](../../../claude-skills/rules/integration-contract.md): no controller talks to the store;
   the key is never logged and never in Git.
-- Q1 below (transport) is answered: the admin pulls. Waits on Q2 below and on
+- Q1 (transport) and Q2 (health check place) below are answered. Waits on
   [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (sync timing), unanswered; needs AlAsmaPro
   V2-32 (the `IntegrationKey` scheme) to be callable.
 
@@ -38,7 +38,8 @@ Add the `StoreIntegration` settings section, a typed `HttpClient` behind `IStore
    - Errors per [Contract § Errors](../../../integration.md#errors): `401`, `400`, `429`, `5xx` come back to the caller
      as a failure with the status code; the client logs the status and the feed name only, never the key, the headers or
      the full request.
-   - Health check (`AddHealthChecks()`): reports whether the store answers with the key. Where it is shown is Q2.
+   - Health check (`AddHealthChecks()`): reports whether the store answers with the key. Shown only on the SuperAdmin
+     sync page (V2-A09); no health endpoint is mapped (Q2).
    - `AddHttpClient` and health checks come with the ASP.NET Core shared framework; confirm at build that no package
      is added (`AlAsma.Admin.csproj:11-19`).
 5. DTO: `DTOs/StoreIntegration/` with the Contract fields exactly as named there (Feed 1 element, Feed 1 page
@@ -65,7 +66,6 @@ tested against Feed 1 and Feed 2 once V2-33 and V2-34 exist; until then against 
 
 ## Blockers
 
-- Q2 unanswered.
 - Waits on [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (sync timing and history).
 - AlAsmaPro V2-32 not Done.
 
@@ -83,7 +83,8 @@ tested against Feed 1 and Feed 2 once V2-33 and V2-34 exist; until then against 
   by hand with the same email: «أعمله باليد بنفس الإيميل». So accounts stay made by hand by SuperAdmin with the store
   email (V2-A05, R9), and the way data crosses stays A, a technical choice he did not reopen.
 - Q2: Is the health check exposed as its own endpoint (which path, and who may call it) or shown only on the SuperAdmin
-  sync page (V2-A09)? -> Answer: unanswered (Ziad)
+  sync page (V2-A09)? Recommended: the sync page only, so the admin opens no new public address. -> Answer: the
+  SuperAdmin sync page only (Ziad, 2026-12-15: «صفحة المزامنة بس»); no `MapHealthChecks` endpoint.
 
 ## Bugs
 

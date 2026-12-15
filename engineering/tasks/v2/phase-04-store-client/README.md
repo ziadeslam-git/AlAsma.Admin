@@ -12,7 +12,7 @@ Status: Blocked · 0/1 Done
 3. health check بيقول المتجر بيرد بالمفتاح ولا لأ.
 
 المتطلب: المهمة التوأم AlAsmaPro V2-32 (الـ `IntegrationKey` scheme) Done؛ [V2-A06](V2-A06-store-client-settings.md) Q1
-(طريقة النقل) اتجاوب: الأدمن بيسحب؛ Ziad يجاوب V2-A06 Q2 (مكان الـ health check) و
+(طريقة النقل) اتجاوب: الأدمن بيسحب، و Q2 اتجاوب: الـ health check في صفحة المزامنة بس؛ Ziad يجاوب
 [V2-A08 Q6](../phase-05-store-sync/V2-A08-store-sales-sync-worker.md) (التوقيت).
 
 بعد Phase 4: الأدمن بيقرا الـ feeds من غير ما يكتب حاجة — جاهزين لـ [Phase 5](../phase-05-store-sync/README.md).

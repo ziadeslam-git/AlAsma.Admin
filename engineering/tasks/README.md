@@ -18,7 +18,7 @@ Update this table whenever a task changes status (2026-12-14). Rows follow the s
 | 3 | [V2-A03 مبيعات المتجر للقراءة فقط](v2/phase-02-sale-source/V2-A03-store-sales-read-only.md) | Blocked | V2-A02 |
 | 4 | [V2-A04 المصدر في الشاشات والتقارير](v2/phase-02-sale-source/V2-A04-source-in-views-reports.md) | Blocked | V2-A02 |
 | 5 | [V2-A05 إيميل الحساب](v2/phase-03-author-link/V2-A05-author-email-column.md) | Ready |  |
-| 6 | [V2-A06 عميل المتجر والإعدادات](v2/phase-04-store-client/V2-A06-store-client-settings.md) | Blocked | V2-A06 Q2 (health check place); V2-A08 Q6; AlAsmaPro V2-32 |
+| 6 | [V2-A06 عميل المتجر والإعدادات](v2/phase-04-store-client/V2-A06-store-client-settings.md) | Blocked | V2-A08 Q6; AlAsmaPro V2-32 |
 | 7 | [V2-A07 مؤلفو المتجر بالإيميل](v2/phase-05-store-sync/V2-A07-store-authors-email-match.md) | Blocked | V2-A07 Q2 (store author with no store account); AlAsmaPro V2-34 Q1 (changed store email); V2-A05, V2-A06, AlAsmaPro V2-34 |
 | 8 | [V2-A08 عامل مزامنة المبيعات](v2/phase-05-store-sync/V2-A08-store-sales-sync-worker.md) | Blocked | V2-A08 Q1, Q2, Q4–Q7; V2-A07 Q2; AlAsmaPro V2-33 (which books, several authors, price per copy); V2-A02, V2-A05, V2-A06, V2-A01, AlAsmaPro V2-34 |
 | 9 | [V2-A09 صفحة حالة المزامنة](v2/phase-05-store-sync/V2-A09-store-sync-status-page.md) | Blocked | V2-A08 Q6; V2-A08 |
